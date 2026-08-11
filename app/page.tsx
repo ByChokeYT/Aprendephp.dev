@@ -90,7 +90,7 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/aprende/01-fundamentos/hola-mundo" className="flex items-center gap-2 text-[12px] font-medium text-slate-300 hover:text-white transition-colors group/item">
+                  <Link href="/aprende/01-fundamentos/la-consola-y-etiquetas-php" className="flex items-center gap-2 text-[12px] font-medium text-slate-300 hover:text-white transition-colors group/item">
                     <ChevronRight className="w-3 h-3 text-slate-500 group-hover/item:text-[#A5B4FC] transition-colors shrink-0" />
                     <span>La consola y etiquetas &lt;?php ?&gt;</span>
                   </Link>
