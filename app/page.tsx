@@ -440,6 +440,22 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      {/* SECCIÓN PRÓXIMAMENTE MÁS... */}
+      <section className="pb-16 max-w-5xl mx-auto px-4 sm:px-6">
+        <div className="p-6 sm:p-7 rounded-2xl bg-slate-900/40 border border-dashed border-slate-800/80 hover:border-[#777BB4]/50 transition-all duration-300 text-center space-y-2 group cursor-pointer">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4F5D95]/15 border border-[#777BB4]/25 text-[#A5B4FC] text-xs font-mono mb-1">
+            <Sparkles className="w-3.5 h-3.5 text-[#A5B4FC] animate-pulse" />
+            <span>Actualización continua</span>
+          </div>
+          <h4 className="text-base font-bold text-white tracking-tight">
+            Próximamente más...
+          </h4>
+          <p className="text-xs text-slate-400 font-normal max-w-md mx-auto">
+            Más contenido se irá añadiendo en las próximas semanas
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
