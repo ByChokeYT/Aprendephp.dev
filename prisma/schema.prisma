@@ -1,0 +1,98 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String            @id @default(uuid())
+  email        String            @unique
+  fullName     String?
+  avatarUrl    String?
+  streakDays   Int               @default(0)
+  xp           Int               @default(0)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  progress     UserProgress[]
+  achievements UserAchievement[]
+
+  @@map("users")
+}
+
+model Module {
+  id          String   @id @default(uuid())
+  title       String
+  slug        String   @unique
+  description String?
+  orderIndex  Int
+  lessons     Lesson[]
+
+  @@map("modules")
+}
+
+model Lesson {
+  id           String         @id @default(uuid())
+  moduleId     String
+  module       Module         @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  title        String
+  slug         String         @unique
+  contentMd    String
+  initialCode  String
+  solutionCode String
+  xpReward     Int            @default(10)
+  orderIndex   Int
+  userProgress UserProgress[]
+
+  @@map("lessons")
+}
+
+model UserProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  completed   Boolean  @default(false)
+  completedAt DateTime @default(now())
+
+  @@unique([userId, lessonId])
+  @@map("user_progress")
+}
+
+enum AchievementRarity {
+  BRONZE
+  SILVER
+  GOLD
+  DIAMOND
+}
+
+model Achievement {
+  id            String            @id @default(uuid())
+  code          String            @unique
+  title         String
+  description   String
+  badgeImageUrl String            @default("/achievements/default-badge.png")
+  category      String
+  rarity        AchievementRarity @default(BRONZE)
+  xpReward      Int               @default(50)
+  secret        Boolean           @default(false)
+  users         UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievementId String
+  achievement   Achievement @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  unlockedAt    DateTime    @default(now())
+
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
