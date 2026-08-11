@@ -3,7 +3,7 @@
 import { use } from "react";
 import Link from "next/link";
 import { PHPPlayground } from "@/components/editor/php-playground";
-import { Terminal, BookOpen, ChevronLeft, ChevronRight, CheckCircle2, Trophy, Sparkles, Cpu, Server, Globe, ArrowRight } from "lucide-react";
+import { Terminal, BookOpen, ChevronRight, Trophy, Sparkles, Cpu, Server, Globe } from "lucide-react";
 
 interface LessonPageProps {
   params: Promise<{
@@ -60,7 +60,7 @@ echo "¡Hola! PHP ha procesado esta respuesta en el servidor.";
 ---
 
 ### 🎯 Tu Reto Práctico:
-Modifica el código en el editor interactivo de la derecha para que imprima exactamente el siguiente mensaje:  
+Modifica el código en el editor interactivo de abajo para que imprima exactamente el siguiente mensaje:  
 \`¡PHP es un lenguaje moderno y rápido!\`
     `,
     initialCode: `<?php
@@ -113,7 +113,7 @@ echo "¡Hola! PHP ha procesado esta respuesta en el servidor.";
 ---
 
 ### 🎯 Tu Reto Práctico:
-Modifica el código en el editor interactivo de la derecha para que imprima exactamente el siguiente mensaje:  
+Modifica el código en el editor interactivo de abajo para que imprima exactamente el siguiente mensaje:  
 \`¡PHP es un lenguaje moderno y rápido!\`
     `,
     initialCode: `<?php
@@ -152,7 +152,7 @@ echo "Ejecución dentro de la etiqueta PHP";
 ---
 
 ### 🎯 Tu Reto Práctico:
-Cambia la instrucción para imprimir en el editor:  
+Cambia la instrucción en el editor de abajo para imprimir:  
 \`Consola PHP 8.3 activada\`
     `,
     initialCode: `<?php
@@ -187,9 +187,9 @@ export default function LessonPage({ params }: LessonPageProps) {
   const lesson = LESSON_DATA[resolvedParams.lessonSlug] || LESSON_DATA["hola-mundo"];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-4">
-      {/* Left Column: Lesson Content */}
-      <div className="lg:col-span-5 space-y-6">
+    <div className="max-w-4xl mx-auto space-y-8 py-4 px-4 sm:px-6">
+      {/* SECCIÓN SUPERIOR: NAVEGACIÓN, TÍTULO Y EXPLICACIÓN */}
+      <div className="space-y-6">
         {/* Navigation Breadcrumb */}
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
           <Link href="/" className="hover:text-white transition-colors">
@@ -211,71 +211,81 @@ export default function LessonPage({ params }: LessonPageProps) {
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+          <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
             {lesson.title}
           </h1>
         </div>
 
-        {/* VISUAL DIAGRAM CARD FOR "QUE ES PHP Y COMO FUNCIONA" */}
+        {/* DIAGRAMA VISUAL DE ARQUITECTURA CLIENTE-SERVIDOR */}
         {resolvedParams.lessonSlug === "hola-mundo" || resolvedParams.lessonSlug === "que-es-php" ? (
-          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+          <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
             <h4 className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-indigo-400" /> Flujo Cliente - Servidor PHP
+              <Cpu className="w-4 h-4 text-[#A5B4FC]" /> Flujo de Ejecución Cliente - Servidor PHP
             </h4>
-            <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
-              <div className="p-2 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                <Globe className="w-4 h-4 text-sky-400 mx-auto" />
-                <span className="block font-semibold text-slate-200">1. Navegador</span>
-                <span className="text-[10px] text-slate-400 block">Petición GET</span>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-xs">
+              <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                <Globe className="w-5 h-5 text-sky-400 mx-auto" />
+                <span className="block font-bold text-slate-200">1. Navegador</span>
+                <span className="text-[11px] text-slate-400 block">Solicita index.php</span>
               </div>
-              <div className="p-2 rounded-xl bg-[#4F5D95]/20 border border-[#777BB4]/40 space-y-1">
-                <Server className="w-4 h-4 text-[#A5B4FC] mx-auto" />
-                <span className="block font-semibold text-[#A5B4FC]">2. Motor PHP</span>
-                <span className="text-[10px] text-slate-300 block">Ejecuta código</span>
+              <div className="p-3 rounded-xl bg-[#4F5D95]/20 border border-[#777BB4]/40 space-y-1">
+                <Server className="w-5 h-5 text-[#A5B4FC] mx-auto" />
+                <span className="block font-bold text-[#A5B4FC]">2. Servidor PHP</span>
+                <span className="text-[11px] text-slate-300 block">Zend Engine procesa</span>
               </div>
-              <div className="p-2 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                <Terminal className="w-4 h-4 text-emerald-400 mx-auto" />
-                <span className="block font-semibold text-slate-200">3. Resultado</span>
-                <span className="text-[10px] text-slate-400 block">HTML Enviado</span>
+              <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                <Terminal className="w-5 h-5 text-emerald-400 mx-auto" />
+                <span className="block font-bold text-slate-200">3. Resultado</span>
+                <span className="text-[11px] text-slate-400 block">HTML Devuelto</span>
               </div>
             </div>
           </div>
         ) : null}
 
         {/* Markdown Content Box */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-800 text-sm text-slate-300 space-y-4 leading-relaxed prose prose-invert max-w-none">
+        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 text-sm text-slate-300 space-y-4 leading-relaxed prose prose-invert max-w-none">
           <div
             dangerouslySetInnerHTML={{
               __html: formatLessonHtml(lesson.content),
             }}
           />
         </div>
+      </div>
 
-        {/* Next Lesson Link */}
-        {lesson.nextLesson && (
-          <div className="pt-2">
-            <Link
-              href={`/aprende/${lesson.nextLesson.moduleSlug}/${lesson.nextLesson.lessonSlug}`}
-              className="flex items-center justify-between glass-panel p-4 rounded-xl border border-slate-800 hover:border-[#777BB4]/50 transition-all text-xs font-bold text-slate-200 group"
-            >
-              <span>Siguiente: {lesson.nextLesson.title}</span>
-              <ChevronRight className="w-4 h-4 text-[#A5B4FC] group-hover:translate-x-1 transition-transform" />
-            </Link>
+      {/* SECCIÓN INFERIOR: PLAYGROUND INTERACTIVO (playground.php) DEBAJO DE TODO */}
+      <div className="space-y-4 pt-4 border-t border-slate-800/80">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Terminal className="w-4 h-4 text-[#A5B4FC]" />
+            <h3 className="text-sm font-bold text-white tracking-tight">
+              Editor de código en vivo (playground.php)
+            </h3>
           </div>
-        )}
+          <span className="text-[11px] font-mono text-slate-400">
+            Entorno PHP 8.3 Wasm
+          </span>
+        </div>
+
+        <PHPPlayground
+          initialCode={lesson.initialCode}
+          solutionCode={lesson.solutionCode}
+          lessonTitle={lesson.title}
+          lessonSlug={resolvedParams.lessonSlug}
+        />
       </div>
 
-      {/* Right Column: Monaco PHP Playground */}
-      <div className="lg:col-span-7 flex flex-col justify-start">
-        <div className="sticky top-20">
-          <PHPPlayground
-            initialCode={lesson.initialCode}
-            solutionCode={lesson.solutionCode}
-            lessonTitle={lesson.title}
-            lessonSlug={resolvedParams.lessonSlug}
-          />
+      {/* ENLACE A SIGUIENTE LECCIÓN */}
+      {lesson.nextLesson && (
+        <div className="pt-2">
+          <Link
+            href={`/aprende/${lesson.nextLesson.moduleSlug}/${lesson.nextLesson.lessonSlug}`}
+            className="flex items-center justify-between glass-panel p-4 sm:p-5 rounded-xl border border-slate-800 hover:border-[#777BB4]/50 transition-all text-xs sm:text-sm font-bold text-slate-200 group"
+          >
+            <span>Siguiente Lección: {lesson.nextLesson.title}</span>
+            <ChevronRight className="w-4 h-4 text-[#A5B4FC] group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
-      </div>
+      )}
     </div>
   );
 }
