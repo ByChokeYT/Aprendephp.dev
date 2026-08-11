@@ -70,361 +70,373 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* RUTA COMPLETA DE TEMAS DE PHP (JERARQUÍA EXACTA A LA FOTO DE MUESTRA) */}
-      <section className="pt-8 pb-12 max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      {/* RUTA COMPLETA DE TEMAS DE PHP (FIDELIDAD PERFECTA A LA FOTO OBJETIVO) */}
+      <section className="pt-8 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {/* SECCIÓN 01: INTRODUCCIÓN */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               01
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <BookOpen className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Introducción
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <BookOpen className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Introducción
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                Definición, historia y primeros pasos con PHP.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <Link href="/aprende/01-fundamentos/hola-mundo" className="flex items-center gap-2.5 text-[13px] font-medium text-slate-300 hover:text-white transition-colors group/item">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-[#A5B4FC] transition-colors shrink-0" />
+                    <span>¿Qué es PHP y cómo funciona?</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/aprende/01-fundamentos/hola-mundo" className="flex items-center gap-2.5 text-[13px] font-medium text-slate-300 hover:text-white transition-colors group/item">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-[#A5B4FC] transition-colors shrink-0" />
+                    <span>La consola y etiquetas &lt;?php ?&gt;</span>
+                  </Link>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Variables y Constantes</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Tipos de datos escalares</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Operadores de comparación</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Operadores lógicos</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Comentarios y buenas prácticas</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Echo y Print</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>null y isset()</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              Definición, historia y primeros pasos con PHP.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <Link href="/aprende/01-fundamentos/hola-mundo" className="flex items-center gap-2.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors group/item">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-[#8892bf] transition-colors shrink-0" />
-                  <span>¿Qué es PHP y cómo funciona?</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/aprende/01-fundamentos/hola-mundo" className="flex items-center gap-2.5 text-xs font-semibold text-slate-300 hover:text-white transition-colors group/item">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-500 group-hover/item:text-[#8892bf] transition-colors shrink-0" />
-                  <span>La consola y etiquetas &lt;?php ?&gt;</span>
-                </Link>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Variables y Constantes</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Tipos de datos escalares</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Operadores de comparación</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Operadores lógicos</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Comentarios y buenas prácticas</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Echo y Print</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>null y isset()</span>
-                </span>
-              </li>
-            </ul>
           </div>
 
           {/* SECCIÓN 02: ESTRUCTURAS DE CONTROL */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               02
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <GitBranch className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Estructuras de control
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <GitBranch className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Estructuras de control
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                Condicionales y bucles para controlar el flujo de tu código.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Condicional if / else</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Bucles con while</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Bucles con do while</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Expresiones y Declaraciones</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Bucles con for</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Condiciones con Switch y Match</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              Condicionales y bucles para controlar el flujo de tu código.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Condicional if / else</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Bucles con while</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Bucles con do while</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Expresiones y Declaraciones</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Bucles con for</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Condiciones con Switch y Match</span>
-                </span>
-              </li>
-            </ul>
           </div>
 
           {/* SECCIÓN 03: FUNCIONES */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               03
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <Code2 className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Funciones
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <Code2 className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Funciones
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                Bloques de código reutilizables con parámetros y diferentes sintaxis.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Tu primera función</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Parámetros y Tipado estricto</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Parámetros con nombre</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Funciones anónimas y Closures</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Funciones flecha (fn)</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Scope (Ámbito de variables)</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              Bloques de código reutilizables con parámetros y diferentes sintaxis.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Tu primera función</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Parámetros y Tipado estricto</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Parámetros con nombre</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Funciones anónimas y Closures</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Funciones flecha (fn)</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Scope (Ámbito de variables)</span>
-                </span>
-              </li>
-            </ul>
           </div>
 
           {/* SECCIÓN 04: ARRAYS */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               04
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <Layers className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Arrays
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <Layers className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Arrays
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                Almacena y manipula colecciones de datos indexados y asociativos.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>¿Qué son los Arrays en PHP?</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Métodos de manipulación (array_map, filter)</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Iteración y Recorrido con foreach</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Buscar en Arrays (in_array, array_search)</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Ordenar Arrays</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Desestructuración de Arrays</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              Almacena y manipula colecciones de datos indexados y asociativos.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>¿Qué son los Arrays en PHP?</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Métodos de manipulación (array_map, filter)</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Iteración y Recorrido con foreach</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Buscar en Arrays (in_array, array_search)</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Ordenar Arrays</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Desestructuración de Arrays</span>
-                </span>
-              </li>
-            </ul>
           </div>
 
           {/* SECCIÓN 05: OBJETOS (POO) */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               05
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <Box className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Objetos (POO)
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <Box className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Objetos (POO)
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                Agrupa datos y comportamientos para modelar entidades.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Clases y Objetos</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Promoción de propiedades en Constructor</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Herencia e Interfaces</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Traits y Enums respaldados</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              Agrupa datos y comportamientos para modelar entidades.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Clases y Objetos</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Promoción de propiedades en Constructor</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Herencia e Interfaces</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Traits y Enums respaldados</span>
-                </span>
-              </li>
-            </ul>
           </div>
 
           {/* SECCIÓN 06: BASES DE DATOS & LARAVEL */}
-          <div className="relative p-6 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_35px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer space-y-4">
-            <span className="absolute top-4 right-5 text-6xl font-black text-slate-800/30 group-hover:text-[#777BB4]/25 transition-colors duration-300 select-none pointer-events-none font-mono">
+          <div className="relative p-7 sm:p-8 rounded-3xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_40px_rgba(119,123,180,0.2)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+            <span className="absolute top-4 right-5 text-7xl font-black text-slate-800/40 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               06
             </span>
 
-            {/* Header: Icono + Título */}
-            <div className="flex items-center gap-3 relative z-10">
-              <Database className="w-6 h-6 text-[#8892bf] shrink-0" />
-              <h3 className="text-lg font-bold text-[#8892bf] tracking-tight">
-                Bases de datos & Laravel
-              </h3>
+            <div className="space-y-5 relative z-10">
+              {/* Header: Icono + Título de Alto Contraste */}
+              <div className="flex items-center gap-3">
+                <Database className="w-6 h-6 text-[#A5B4FC] shrink-0" />
+                <h3 className="text-xl font-bold text-[#A5B4FC] tracking-tight">
+                  Bases de datos & Laravel
+                </h3>
+              </div>
+
+              {/* Subtítulo / Descripción */}
+              <p className="text-xs text-slate-400 font-normal leading-relaxed max-w-[90%]">
+                PDO, Prepared statements, Composer y arquitectura MVC.
+              </p>
+
+              {/* Lista de Lecciones Espaciada y Nítida */}
+              <ul className="space-y-3 pt-1">
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Conexión segura con PDO</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Prepared statements (Anti SQLi)</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Autoloading PSR-4 y Composer</span>
+                  </span>
+                </li>
+                <li>
+                  <span className="flex items-center gap-2.5 text-[13px] font-medium text-slate-400">
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                    <span>Introducción a Laravel & MVC</span>
+                  </span>
+                </li>
+              </ul>
             </div>
-
-            {/* Subtítulo / Descripción */}
-            <p className="text-xs text-slate-400 leading-relaxed relative z-10 max-w-[88%]">
-              PDO, Prepared statements, Composer y arquitectura MVC.
-            </p>
-
-            {/* Lista de Lecciones */}
-            <ul className="space-y-2.5 pt-2 relative z-10">
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Conexión segura con PDO</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Prepared statements (Anti SQLi)</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Autoloading PSR-4 y Composer</span>
-                </span>
-              </li>
-              <li>
-                <span className="flex items-center gap-2.5 text-xs font-semibold text-slate-400">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                  <span>Introducción a Laravel & MVC</span>
-                </span>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
