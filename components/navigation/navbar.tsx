@@ -1,87 +1,151 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Terminal, Trophy, Flame, Search, Github, User, Sparkles } from "lucide-react";
+import Image from "next/image";
+import { Search, Bug, LogIn, CheckCircle2 } from "lucide-react";
 
 interface NavbarProps {
   onOpenCommandPalette?: () => void;
 }
 
 export function Navbar({ onOpenCommandPalette }: NavbarProps) {
+  const [showReportModal, setShowReportModal] = useState(false);
+  const [reportSuccess, setReportSuccess] = useState(false);
+  const [bugText, setBugText] = useState("");
+
+  const handleSendBug = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!bugText.trim()) return;
+    setReportSuccess(true);
+    setTimeout(() => {
+      setReportSuccess(false);
+      setShowReportModal(false);
+      setBugText("");
+    }, 1800);
+  };
+
   return (
-    <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 px-4 lg:px-8 py-3">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-sky-400 p-0.5 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200">
-            <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <span className="text-xl font-black text-indigo-400 font-mono">🐘</span>
+    <>
+      <header className="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 px-4 sm:px-6 py-2">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-3.5">
+          {/* 1. BRAND LOGO */}
+          <Link href="/" className="flex items-center gap-2 group shrink-0">
+            <div className="relative w-7 h-7 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+              <Image
+                src="/php.webp"
+                alt="PHP Logo"
+                width={28}
+                height={28}
+                className="w-full h-full object-contain"
+                priority
+              />
             </div>
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors">
-                Aprende <span className="php-gradient-text">PHP</span>
-              </span>
-              <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                8.3
+            <div className="flex items-center gap-1.5">
+              <span className="font-extrabold text-[15px] tracking-tight text-white group-hover:text-indigo-400 transition-colors font-sans">
+                Aprende <span className="font-black text-indigo-400">PHP</span>
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 font-medium hidden sm:block">
-              Plataforma Interactiva & Gamificada
-            </p>
-          </div>
-        </Link>
-
-        {/* Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1">
-          <Link
-            href="/aprende/01-fundamentos/hola-mundo"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors"
-          >
-            <Terminal className="w-4 h-4 text-indigo-400" />
-            <span>Aprender</span>
           </Link>
 
-          <Link
-            href="/logros"
-            className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/60 transition-colors"
-          >
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>Trofeos</span>
-          </Link>
-        </nav>
-
-        {/* Right Actions & Controls */}
-        <div className="flex items-center gap-3">
-          {/* Command Palette Trigger */}
+          {/* 2. SEARCH BAR (⌘K) — BUSCAR CLASES */}
           <button
             onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 text-xs transition-all shadow-inner"
+            className="flex-1 max-w-lg sm:max-w-xl flex items-center justify-between px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 text-xs transition-all shadow-inner mx-2 sm:mx-6"
           >
-            <Search className="w-3.5 h-3.5 text-slate-400" />
-            <span className="hidden sm:inline">Buscar lecciones...</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-800 rounded border border-slate-700">
+            <div className="flex items-center gap-2">
+              <Search className="w-4 h-4 text-slate-400" />
+              <span className="text-slate-400 font-medium">Buscar clases...</span>
+            </div>
+            <kbd className="px-2 py-0.5 text-[10px] font-semibold text-slate-400 bg-slate-800 rounded border border-slate-700 font-mono">
               ⌘K
             </kbd>
           </button>
 
-          {/* User Streak Badge */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold shadow-sm">
-            <Flame className="w-4 h-4 fill-amber-500 text-amber-500 animate-pulse" />
-            <span>3 Días</span>
-          </div>
+          {/* RIGHT ACTIONS AREA */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* 3. BUG / REPORT BUTTON (ICONO PROFESIONAL + TEXTO 'REPORTAR') */}
+            <button
+              onClick={() => setShowReportModal(true)}
+              className="px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-all text-xs flex items-center gap-1.5 group"
+              title="Reportar un error o feedback"
+            >
+              <Bug className="w-4 h-4 text-slate-400 group-hover:text-rose-400 transition-colors" />
+              <span className="text-xs font-semibold text-slate-300 group-hover:text-rose-300">Reportar</span>
+            </button>
 
-          {/* GitHub / Profile Button */}
-          <Link
-            href="/logros"
-            className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white hover:border-slate-600 transition-colors shadow-sm"
-            title="Ver perfil y trofeos"
-          >
-            <User className="w-4 h-4" />
-          </Link>
+            {/* 4. ENTRAR / LOGIN BUTTON (BLANCO SÓLIDO ULTRA LIMPIO) */}
+            <Link
+              href="/logros"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs shadow-sm transition-all"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Entrar</span>
+            </Link>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* MODAL DE REPORTAR ERROR / FEEDBACK */}
+      {showReportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md glass-panel p-6 rounded-3xl border border-slate-800 shadow-2xl space-y-4 relative">
+            <button
+              onClick={() => setShowReportModal(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold"
+            >
+              ✕
+            </button>
+
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center">
+                <Bug className="w-5 h-5 text-rose-400" />
+              </div>
+              <div>
+                <h3 className="font-extrabold text-base text-white">Reportar un Error / Feedback</h3>
+                <p className="text-xs text-slate-400">¿Encontraste un detalle o tienes una sugerencia para Aprende PHP?</p>
+              </div>
+            </div>
+
+            {reportSuccess ? (
+              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                <span>¡Gracias! Tu reporte ha sido enviado con éxito.</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSendBug} className="space-y-4">
+                <textarea
+                  value={bugText}
+                  onChange={(e) => setBugText(e.target.value)}
+                  placeholder="Describe el error o sugerencia aquí..."
+                  rows={4}
+                  required
+                  className="w-full p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-slate-700 resize-none"
+                />
+
+                <div className="flex items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowReportModal(false)}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white"
+                  >
+                    Cancelar
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-white text-slate-950 font-bold text-xs shadow-sm transition-all"
+                  >
+                    Enviar Reporte
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 }
+
+

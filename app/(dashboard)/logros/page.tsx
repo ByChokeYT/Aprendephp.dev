@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useGameStore } from "@/lib/store/use-game-store";
 import { AchievementCard, RarityType } from "@/components/achievements/achievement-card";
-import { Trophy, Flame, Sparkles, Filter, CheckCircle2, Lock } from "lucide-react";
+import { Trophy, Flame, Sparkles, Filter, CheckCircle2, Lock, RotateCcw } from "lucide-react";
 
 const INITIAL_ACHIEVEMENTS = [
   {
@@ -10,107 +11,106 @@ const INITIAL_ACHIEVEMENTS = [
     code: "HOLA_ELEFANTE",
     title: "Hola Elefante",
     description: "Ejecuta y aprueba tu primer script de PHP en el playground.",
-    badgeImageUrl: "/achievements/hola-elefante.png",
+    badgeImageUrl: "/achievements/hola-elefante.svg",
     category: "Fundamentos",
     rarity: "BRONZE" as RarityType,
     xpReward: 25,
-    unlocked: true,
-    unlockedAt: "Hoy",
   },
   {
     id: "2",
     code: "MATCH_MASTER",
     title: "Match Master",
     description: "Resuelve 5 ejercicios utilizando la expresión match de PHP 8.",
-    badgeImageUrl: "/achievements/match-master.png",
+    badgeImageUrl: "/achievements/match-master.svg",
     category: "PHP 8.x",
     rarity: "BRONZE" as RarityType,
     xpReward: 50,
-    unlocked: true,
-    unlockedAt: "Hace 2 días",
   },
   {
     id: "3",
     code: "STRICT_TYPES",
     title: "Strict Types Hero",
     description: "Usa declare(strict_types=1); correctamente en 10 ejercicios.",
-    badgeImageUrl: "/achievements/strict-types.png",
+    badgeImageUrl: "/achievements/strict-types.svg",
     category: "Buenas Prácticas",
     rarity: "SILVER" as RarityType,
     xpReward: 100,
-    unlocked: false,
   },
   {
     id: "4",
     code: "ENUM_ARCHITECT",
     title: "Enum Architect",
     description: "Crea un BackedEnum con métodos personalizados en el módulo de POO.",
-    badgeImageUrl: "/achievements/enum-architect.png",
+    badgeImageUrl: "/achievements/enum-architect.svg",
     category: "POO",
     rarity: "SILVER" as RarityType,
     xpReward: 150,
-    unlocked: false,
   },
   {
     id: "5",
     code: "FIBER_RUNNER",
     title: "Fiber Runner",
     description: "Completa la lección de concurrencia y asincronía con Fibers.",
-    badgeImageUrl: "/achievements/fiber-runner.png",
+    badgeImageUrl: "/achievements/fiber-runner.svg",
     category: "Avanzado",
     rarity: "GOLD" as RarityType,
     xpReward: 250,
-    unlocked: false,
   },
   {
     id: "6",
     code: "STREAK_7D",
     title: "Incombustible 7D",
     description: "Mantén una racha ininterrumpida de aprendizaje durante 7 días.",
-    badgeImageUrl: "/achievements/streak-7d.png",
+    badgeImageUrl: "/achievements/streak-7d.svg",
     category: "Rachas",
     rarity: "GOLD" as RarityType,
     xpReward: 300,
-    unlocked: false,
   },
   {
     id: "7",
     code: "MAESTRO_PHP8",
     title: "Maestro de PHP 8",
     description: "Completa el 100% de los módulos de la plataforma y el proyecto final.",
-    badgeImageUrl: "/achievements/maestro-php8.png",
+    badgeImageUrl: "/achievements/maestro-php8.svg",
     category: "Especial",
     rarity: "DIAMOND" as RarityType,
     xpReward: 1000,
-    unlocked: false,
   },
   {
     id: "8",
     code: "CLEAN_CODE_SECRET",
     title: "Código Limpio (Secreto)",
     description: "Resolver una lección compleja en el primer intento sin pedir pistas al Tutor IA.",
-    badgeImageUrl: "/achievements/clean-code.png",
+    badgeImageUrl: "/achievements/clean-code.svg",
     category: "Secreto",
     rarity: "DIAMOND" as RarityType,
     xpReward: 500,
-    unlocked: false,
   },
 ];
 
 export default function LogrosPage() {
+  const [mounted, setMounted] = useState(false);
   const [filterRarity, setFilterRarity] = useState<string>("ALL");
+  const { unlockedAchievements, xp, resetProgress } = useGameStore();
 
-  const filteredAchievements = INITIAL_ACHIEVEMENTS.filter((item) => {
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const achievementsList = INITIAL_ACHIEVEMENTS.map((item) => ({
+    ...item,
+    unlocked: mounted ? Boolean(unlockedAchievements[item.id]) : item.id === "1",
+    unlockedAt: mounted ? unlockedAchievements[item.id] || undefined : item.id === "1" ? "Hoy" : undefined,
+  }));
+
+  const filteredAchievements = achievementsList.filter((item) => {
     if (filterRarity === "ALL") return true;
     if (filterRarity === "UNLOCKED") return item.unlocked;
     return item.rarity === filterRarity;
   });
 
-  const unlockedCount = INITIAL_ACHIEVEMENTS.filter((item) => item.unlocked).length;
-  const totalXP = INITIAL_ACHIEVEMENTS.reduce(
-    (acc, curr) => (curr.unlocked ? acc + curr.xpReward : acc),
-    0
-  );
+  const unlockedCount = achievementsList.filter((item) => item.unlocked).length;
+
 
   return (
     <div className="space-y-8 py-4">
@@ -144,7 +144,7 @@ export default function LogrosPage() {
             <div className="glass-panel px-5 py-3 rounded-2xl border border-slate-700/80 text-center">
               <span className="text-xs text-slate-400 block font-medium">XP Total</span>
               <span className="text-2xl font-black text-indigo-400 font-mono">
-                {totalXP} XP
+                {xp} XP
               </span>
             </div>
           </div>

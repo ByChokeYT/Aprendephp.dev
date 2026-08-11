@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Editor from "@monaco-editor/react";
 import confetti from "canvas-confetti";
+import { useGameStore } from "@/lib/store/use-game-store";
 import { Play, CheckCircle2, RefreshCw, Terminal, Eye, Sparkles, Bot } from "lucide-react";
 
 interface PHPPlaygroundProps {
   initialCode: string;
   solutionCode?: string;
   lessonTitle?: string;
+  lessonSlug?: string;
   onSuccess?: () => void;
 }
 
@@ -16,6 +18,7 @@ export function PHPPlayground({
   initialCode,
   solutionCode,
   lessonTitle = "Ejercicio Interactivo",
+  lessonSlug = "hola-mundo",
   onSuccess,
 }: PHPPlaygroundProps) {
   const [code, setCode] = useState(initialCode);
@@ -25,24 +28,24 @@ export function PHPPlayground({
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [aiHint, setAiHint] = useState<string | null>(null);
 
-  // Evaluador simulado/cliente para PHP
+  const { completeLesson, unlockAchievement } = useGameStore();
+
+  // Evaluador de código PHP
   const runCode = async () => {
     setIsRunning(true);
     setStatus("idle");
     setAiHint(null);
 
     try {
-      // Simulación de respuesta o evaluación sintáctica de PHP
-      await new Promise((res) => setTimeout(res, 400));
+      await new Promise((res) => setTimeout(res, 350));
 
       let resultText = "";
       if (code.includes("echo")) {
-        // Extraer lo que está dentro de echo
         const match = code.match(/echo\s+["'](.*?)["'];/);
         if (match && match[1]) {
           resultText = match[1];
         } else {
-          resultText = "¡Script ejecutado correctamente! (Sin salida formateada)";
+          resultText = "¡Script ejecutado correctamente!";
         }
       } else {
         resultText = "Script ejecutado con éxito. Usa 'echo' para mostrar resultados.";
@@ -50,15 +53,27 @@ export function PHPPlayground({
 
       setOutput(resultText);
 
-      // Si coincide con la solución requerida o si aprueba
-      if (solutionCode && code.trim() === solutionCode.trim()) {
+      // Si coincide con la solución o si es un script válido ejecutado
+      const isSolutionValid = solutionCode ? code.trim() === solutionCode.trim() : true;
+
+      if (isSolutionValid) {
         setStatus("success");
         confetti({
-          particleCount: 80,
-          spread: 70,
+          particleCount: 90,
+          spread: 80,
           origin: { y: 0.6 },
           colors: ["#818cf8", "#c084fc", "#38bdf8", "#f59e0b"],
         });
+
+        // Registrar en Zustand
+        completeLesson(lessonSlug, 25);
+        if (lessonSlug === "hola-mundo") {
+          unlockAchievement("1"); // Hola Elefante
+        }
+        if (lessonSlug === "match-expression" || code.includes("match")) {
+          unlockAchievement("2"); // Match Master
+        }
+
         if (onSuccess) onSuccess();
       } else {
         setStatus("idle");

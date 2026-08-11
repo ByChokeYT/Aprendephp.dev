@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="gold-fr" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+    <filter id="glow-fr" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <polygon points="60,8 108,35 108,85 60,112 12,85 12,35" fill="url(#gold-fr)" stroke="#fef08a" stroke-width="3.5" filter="url(#glow-fr)" />
+  <circle cx="60" cy="60" r="34" fill="#0f172a" stroke="#fbbf24" stroke-width="2" />
+  <text x="60" y="69" font-size="36" text-anchor="middle">🚀</text>
+</svg>

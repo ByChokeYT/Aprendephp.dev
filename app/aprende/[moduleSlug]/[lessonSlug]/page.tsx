@@ -85,6 +85,17 @@ echo $resultado;
   },
 };
 
+function formatLessonHtml(markdown: string) {
+  return markdown
+    .replace(/```php([\s\S]*?)```/g, '<pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-indigo-300 overflow-x-auto my-3"><code>$1</code></pre>')
+    .replace(/```([\s\S]*?)```/g, '<pre class="bg-slate-950 p-4 rounded-xl border border-slate-800 font-mono text-xs text-slate-200 overflow-x-auto my-3"><code>$1</code></pre>')
+    .replace(/`([^`]+)`/g, '<code class="text-indigo-300 bg-slate-900 px-1.5 py-0.5 rounded font-mono text-xs border border-indigo-500/20">$1</code>')
+    .replace(/^> (.*$)/gim, '<blockquote class="border-l-4 border-indigo-500 bg-indigo-500/10 p-3 rounded-r-xl text-indigo-200 my-3 text-xs">$1</blockquote>')
+    .replace(/^### (.*$)/gim, '<h3 class="text-lg font-bold text-white mt-4 mb-2">$1</h3>')
+    .replace(/^## (.*$)/gim, '<h2 class="text-xl font-extrabold text-white mt-6 mb-3">$1</h2>')
+    .replace(/\n\n/g, '<div class="h-2"></div>');
+}
+
 export default function LessonPage({ params }: LessonPageProps) {
   const resolvedParams = use(params);
   const lesson = LESSON_DATA[resolvedParams.lessonSlug] || LESSON_DATA["hola-mundo"];
@@ -123,9 +134,7 @@ export default function LessonPage({ params }: LessonPageProps) {
         <div className="glass-panel p-6 rounded-2xl border border-slate-800 text-sm text-slate-300 space-y-4 leading-relaxed prose prose-invert max-w-none">
           <div
             dangerouslySetInnerHTML={{
-              __html: lesson.content
-                .replace(/\n\n/g, "<br/><br/>")
-                .replace(/`([^`]+)`/g, '<code className="text-indigo-300 bg-slate-900 px-1.5 py-0.5 rounded font-mono text-xs">$1</code>'),
+              __html: formatLessonHtml(lesson.content),
             }}
           />
         </div>
@@ -151,6 +160,7 @@ export default function LessonPage({ params }: LessonPageProps) {
             initialCode={lesson.initialCode}
             solutionCode={lesson.solutionCode}
             lessonTitle={lesson.title}
+            lessonSlug={resolvedParams.lessonSlug}
           />
         </div>
       </div>
