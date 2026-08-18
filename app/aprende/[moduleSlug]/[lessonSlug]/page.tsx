@@ -2,8 +2,26 @@
 
 import { use } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { PHPPlayground } from "@/components/editor/php-playground";
-import { Terminal, BookOpen, ChevronLeft, ChevronRight, Trophy, Sparkles, Cpu, Server, Globe, ListTree, ShieldCheck, Zap } from "lucide-react";
+import { InteractiveFlowSimulator } from "@/components/lessons/interactive-flow-simulator";
+import { CodeTransformationViewer } from "@/components/lessons/code-transformation-viewer";
+import { LessonVideoPlayer } from "@/components/lessons/lesson-video-player";
+import { InteractiveQuiz } from "@/components/lessons/interactive-quiz";
+import { LessonNoteBox } from "@/components/lessons/lesson-note-box";
+import {
+  Terminal,
+  ChevronLeft,
+  ChevronRight,
+  Trophy,
+  Sparkles,
+  ShieldCheck,
+  Zap,
+  ArrowLeft,
+  BookOpen,
+  HelpCircle,
+  Video,
+} from "lucide-react";
 
 interface LessonPageProps {
   params: Promise<{
@@ -30,276 +48,83 @@ const LESSON_DATA: Record<
     moduleTitle: "01. Introducción",
     tableOfContents: [
       { id: "definicion", label: "Definición y Cliente vs Servidor" },
-      { id: "recorrido", label: "El recorrido de una petición (5 pasos)" },
-      { id: "ejemplo-simple", label: "Ejemplo: Código PHP vs Resultado HTML" },
-      { id: "por-que-php", label: "¿Por qué PHP y no otro lenguaje?" },
-      { id: "donde-vive", label: "¿Dónde vive el código en producción?" },
-      { id: "primera-instruccion", label: "Tu primera instrucción: echo" },
-      { id: "reto-practico", label: "Reto práctico interactivo" },
+      { id: "nota-programar", label: "Historia de PHP y Rasmus Lerdorf" },
+      { id: "recorrido", label: "Simulador del Recorrido (5 pasos)" },
+      { id: "transformacion", label: "Transformación Servidor vs Cliente" },
+      { id: "ventajas", label: "¿Por qué PHP y no otro lenguaje?" },
+      { id: "etiquetas-php", label: "Tu primera instrucción: echo" },
+      { id: "examen-interactivo", label: "Examen Interactivo" },
+      { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
     content: `
+<div id="definicion" class="space-y-4">
+
 ### Definición
 
-<div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#4F5D95]/15 via-purple-950/20 to-slate-900/50 border border-[#777BB4]/30 space-y-2.5 my-4">
-  <div class="flex items-center gap-2">
-    <span class="px-2.5 py-0.5 rounded-full bg-[#4F5D95]/30 text-[#A5B4FC] text-[11px] font-mono font-bold uppercase tracking-wider border border-[#777BB4]/30">
-      Lado del Servidor (Backend)
-    </span>
-  </div>
-  <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
-    <strong class="text-[#A5B4FC]">PHP (Hypertext Preprocessor)</strong> es un lenguaje de programación enfocado en desarrollo web dinámico cuya característica fundamental es que <span class="text-emerald-400 font-semibold underline decoration-emerald-500/40">se ejecuta 100% en el servidor</span>, no en el navegador del usuario.
-  </p>
+<p class="text-base sm:text-lg text-slate-200 leading-relaxed font-normal my-3">
+  <strong class="text-white font-black">PHP (Hypertext Preprocessor)</strong> es el motor de más del 78% de la web mundial. Su característica fundamental es que <span class="text-emerald-400 font-bold underline decoration-emerald-500/40">se ejecuta 100% en el servidor</span>, produciendo HTML limpio antes de enviarlo al navegador del usuario.
+</p>
+
+#### ⚖️ Comparativa de Ejecución:
+
+- **JavaScript**: Corre en el **navegador del usuario** (*lado del cliente*). El usuario puede presionar F12 y leer o alterar todo el código.
+- **PHP**: Corre en el **servidor web** (*lado del servidor*). El usuario jamás ve una sola línea de tu código fuente PHP, **sólo recibe el resultado final en HTML**.
+
+> **🛡️ Seguridad Garantizada:** Gracias a esta separación, en PHP puedes conectar bases de datos, almacenar tokens secretos y validar contraseñas sin ningún riesgo de filtración hacia el cliente.
+
 </div>
 
-#### ⚖️ Comparativa clave de ejecución:
-
-- <span class="text-amber-400 font-bold">JavaScript</span>: Corre en el **navegador del usuario** (*lado del cliente*). El usuario puede abrir las herramientas de desarrollador y leer todo el código fuente.
-- <span class="text-[#A5B4FC] font-bold">PHP</span>: Corre en el **servidor web** (*lado del servidor, backend*). El usuario jamás ve una sola línea de tu código PHP, **únicamente recibe la respuesta final procesada**.
-
-> **🛡️ Seguridad en el Servidor:** Esta diferencia es la razón por la que PHP se utiliza para **validar contraseñas**, **conectarse a bases de datos** o **procesar información confidencial** — toda la lógica queda oculta y protegida en el servidor.
-
----
-
-### El recorrido completo de una petición
-
-Vamos a seguir el camino completo de lo que pasa cuando entras a una página construida con PHP, paso a paso:
-
-1. <span class="text-sky-400 font-bold">El navegador hace una petición</span>  
-   Escribes una URL (ej. \`midominio.com/index.php\`) o haces clic en un enlace. El navegador crea una solicitud HTTP y la envía al servidor web.
-
-2. <span class="text-[#A5B4FC] font-bold">El servidor web recibe la solicitud</span>  
-   Softwares de servidor como <span class="text-sky-300 font-semibold">Apache</span> o <span class="text-emerald-300 font-semibold">Nginx</span> identifican que es un archivo \`.php\`. Saben que no pueden enviarlo directamente, sino que deben procesarlo primero.
-
-3. <span class="text-purple-300 font-bold">El motor de PHP entra en acción</span>  
-   El servidor le pasa el archivo al núcleo ejecutable de PHP llamado <span class="text-purple-400 font-mono font-bold">Zend Engine</span>. Se ejecutan las funciones, consultas a bases de datos (vía PDO) y lógica de negocio.
-
-4. <span class="text-emerald-400 font-bold">PHP genera HTML puro</span>  
-   **PHP no envía código PHP al navegador**. PHP compila y genera código HTML plano (texto), que es lo único que viaja de regreso.
-
-5. <span class="text-orange-400 font-bold">El navegador renderiza la respuesta</span>  
-   El navegador recibe el HTML y lo interpreta. Para el usuario no hay diferencia entre un HTML estático manual y uno generado dinámicamente por PHP.
-
----
-
-### Un ejemplo simple para visualizarlo
-
-Supongamos que escribes este código en tu servidor PHP:
-
-\`\`\`php
-<?php
-$nombre = "Carlos";
-echo "<h1>Hola, " . $nombre . "</h1>";
-?>
-\`\`\`
-
-Lo que el usuario y el navegador **jamás ven** es la variable \`$nombre\` ni la instrucción \`echo\`. Lo único que viaja por internet al navegador es esto:
-
-\`\`\`html
-<h1>Hola, Carlos</h1>
-\`\`\`
-
-Toda la lógica desaparece tras el procesamiento. Esto garantiza que puedas almacenar **credenciales de bases de datos, claves API y validaciones complejas** sin riesgo de filtración en el navegador.
-
----
+<div id="ventajas" class="space-y-4 pt-4">
 
 ### ¿Por qué PHP y no otro lenguaje?
 
-Existen múltiples alternativas backend como <span class="text-emerald-400 font-semibold">Node.js</span>, <span class="text-sky-400 font-semibold">Python</span>, <span class="text-rose-400 font-semibold">Ruby</span> o <span class="text-amber-400 font-semibold">Java</span>. PHP destaca por ventajas estratégicas:
+JavaScript es el único lenguaje que todos los navegadores web entienden de forma nativa en el frontend. Sin embargo, para el **servidor (backend)**, PHP destaca por ventajas estratégicas únicas:
 
-- <span class="text-emerald-300 font-bold">Curva de entrada rápida</span>: Creación de páginas funcionales en minutos sin configuraciones abrumadoras.
-- <span class="text-sky-300 font-bold">Diseñado para la Web</span>: Nació específicamente para combinar lógica con marcas HTML de forma natural.
-- <span class="text-purple-300 font-bold">Ecosistema Gigante</span>: Gestor de paquetes con <span class="text-indigo-300 font-mono">Composer</span> y frameworks de nivel mundial como <span class="text-rose-400 font-bold">Laravel</span>.
-- <span class="text-amber-300 font-bold">Potencia en Producción</span>: Alimenta el **78% de internet**, incluyendo plataformas masivas como Wikipedia y WordPress.
+- **Curva de Aprendizaje Rápida**: Creación de aplicaciones completas en minutos sin configuraciones complejas ni bundlers pesados.
+- **Nacido para la Web**: Fue diseñado desde el primer día para combinarse de forma intuitiva con HTML.
+- **Ecosistema Gigante**: Gestor de paquetes profesional con **Composer** y frameworks de clase mundial como **Laravel**.
+- **Potencia en Producción**: Alimenta plataformas masivas como Wikipedia, WordPress y Mailchimp.
 
-> **💡 PHP Moderno (8.0 en adelante):** PHP evolucionó drásticamente introduciendo compilación JIT (Just-In-Time), tipado estricto en parámetros, expresiones match y manejo de errores moderno. En este curso aprenderás exclusivamente **PHP 8.3 Moderno**.
+> **💡 PHP 8.3 Moderno:** PHP evolucionó enormemente introduciendo compilador JIT (Just-In-Time), tipado estricto, expresiones match y rendimiento ultrasónico. En este curso aprenderás exclusivamente **PHP 8.3**.
 
----
-
-### ¿Dónde vive el código PHP en un proyecto real?
-
-En proyectos iniciales, la lógica PHP convive con HTML. En proyectos profesionales con <span class="text-rose-400 font-bold">Laravel</span>, el código se organiza en **arquitectura MVC (Modelo-Vista-Controlador)**. Sin embargo, la regla es universal: **el servidor procesa, el cliente solo recibe HTML**.
-
----
-
-### Tu primera instrucción: \`echo\`
-
-La instrucción \`echo\` es el comando fundamental para emitir respuestas hacia la salida del navegador.
-
-**Reglas esenciales que debes memorizar:**
-1. <span class="text-[#A5B4FC] font-semibold">Etiquetas PHP</span>: Abre con \`<?php\` y cierra con \`?>\` (se omite el cierre si el archivo contiene únicamente PHP).
-2. <span class="text-rose-400 font-semibold">Punto y coma (;)</span>: Toda instrucción en PHP debe terminar obligatoriamente con \`;\`. Omitirlo provocará un error de sintaxis (\`Parse error\`).
-3. <span class="text-emerald-400 font-semibold">Combinación con HTML</span>: Puedes imprimir texto o etiquetas HTML directamente.
-
-Ejemplo básico de impresión:
-
-\`\`\`php
-<?php
-echo "Hola, mundo";
-\`\`\`
-
-Impresión de etiquetas HTML dinámicas:
-
-\`\`\`php
-<?php
-echo "<h1>Bienvenido a PHP</h1>";
-\`\`\`
-
----
-
-### Reto práctico
-
-Modifica el código en el editor interactivo de abajo para que imprima exactamente el siguiente mensaje:
-
-\`¡PHP es un lenguaje moderno y rápido!\`
-
-*Recuerda: usa \`echo\`, coloca el texto entre comillas dobles, y finaliza la línea con punto y coma (\`;\`).*
-    `,
-    initialCode: `<?php
-// Modifica la línea de abajo para superar el reto:
-echo "¡Hola desde PHP!";
-`,
-    solutionCode: `<?php
-echo "¡PHP es un lenguaje moderno y rápido!";
-`,
-    xpReward: 25,
-    nextLesson: {
-      moduleSlug: "01-fundamentos",
-      lessonSlug: "la-consola-y-etiquetas-php",
-      title: "La consola y etiquetas <?php ?>",
-    },
-  },
-  "que-es-php": {
-    title: "¿Qué es PHP y cómo funciona?",
-    moduleTitle: "01. Introducción",
-    tableOfContents: [
-      { id: "definicion", label: "Definición y Cliente vs Servidor" },
-      { id: "recorrido", label: "El recorrido de una petición (5 pasos)" },
-      { id: "ejemplo-simple", label: "Ejemplo: Código PHP vs Resultado HTML" },
-      { id: "por-que-php", label: "¿Por qué PHP y no otro lenguaje?" },
-      { id: "donde-vive", label: "¿Dónde vive el código en producción?" },
-      { id: "primera-instruccion", label: "Tu primera instrucción: echo" },
-      { id: "reto-practico", label: "Reto práctico interactivo" },
-    ],
-    content: `
-### Definición
-
-<div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#4F5D95]/15 via-purple-950/20 to-slate-900/50 border border-[#777BB4]/30 space-y-2.5 my-4">
-  <div class="flex items-center gap-2">
-    <span class="px-2.5 py-0.5 rounded-full bg-[#4F5D95]/30 text-[#A5B4FC] text-[11px] font-mono font-bold uppercase tracking-wider border border-[#777BB4]/30">
-      Lado del Servidor (Backend)
-    </span>
-  </div>
-  <p class="text-sm sm:text-base text-slate-200 font-medium leading-relaxed">
-    <strong class="text-[#A5B4FC]">PHP (Hypertext Preprocessor)</strong> es un lenguaje de programación enfocado en desarrollo web dinámico cuya característica fundamental es que <span class="text-emerald-400 font-semibold underline decoration-emerald-500/40">se ejecuta 100% en el servidor</span>, no en el navegador del usuario.
-  </p>
 </div>
 
-#### ⚖️ Comparativa clave de ejecución:
+<div id="etiquetas-php" class="space-y-4 pt-4">
 
-- <span class="text-amber-400 font-bold">JavaScript</span>: Corre en el **navegador del usuario** (*lado del cliente*). El usuario puede abrir las herramientas de desarrollador y leer todo el código fuente.
-- <span class="text-[#A5B4FC] font-bold">PHP</span>: Corre en el **servidor web** (*lado del servidor, backend*). El usuario jamás ve una sola línea de tu código PHP, **únicamente recibe la respuesta final procesada**.
+### Tu primera instrucción en PHP: \`echo\`
 
-> **🛡️ Seguridad en el Servidor:** Esta diferencia es la razón por la que PHP se utiliza para **validar contraseñas**, **conectarse a bases de datos** o **procesar información confidencial** — toda la lógica queda oculta y protegida en el servidor.
+La instrucción \`echo\` es la herramienta fundamental para imprimir texto y HTML desde el servidor hacia el cliente.
 
----
+**Reglas esenciales que debes memorizar:**
 
-### El recorrido completo de una petición
+1. **Etiquetas de Apertura y Cierre**: Todo código PHP inicia con \`<?php\` y finaliza con \`?>\`. *(Si el archivo sólo tiene PHP, la etiqueta final se omite)*.
+2. **Punto y Coma (;) Obligatorio**: Cada instrucción en PHP DEBE terminar con punto y coma (\`;\`). Omitirlo generará un \`Parse error\`.
+3. **Impresión de HTML**: Puedes usar \`echo\` para emitir etiquetas HTML completas como \`<h1>\`, \`<div>\` o \`<span>\`.
 
-Vamos a seguir el camino completo de lo que pasa cuando entras a una página construida con PHP, paso a paso:
-
-1. <span class="text-sky-400 font-bold">El navegador hace una petición</span>  
-   Escribes una URL (ej. \`midominio.com/index.php\`) o haces clic en un enlace. El navegador crea una solicitud HTTP y la envía al servidor web.
-
-2. <span class="text-[#A5B4FC] font-bold">El servidor web recibe la solicitud</span>  
-   Softwares de servidor como <span class="text-sky-300 font-semibold">Apache</span> o <span class="text-emerald-300 font-semibold">Nginx</span> identifican que es un archivo \`.php\`. Saben que no pueden enviarlo directamente, sino que deben procesarlo primero.
-
-3. <span class="text-purple-300 font-bold">El motor de PHP entra en acción</span>  
-   El servidor le pasa el archivo al núcleo ejecutable de PHP llamado <span class="text-purple-400 font-mono font-bold">Zend Engine</span>. Se ejecutan las funciones, consultas a bases de datos (vía PDO) y lógica de negocio.
-
-4. <span class="text-emerald-400 font-bold">PHP genera HTML puro</span>  
-   **PHP no envía código PHP al navegador**. PHP compila y genera código HTML plano (texto), que es lo único que viaja de regreso.
-
-5. <span class="text-orange-400 font-bold">El navegador renderiza la respuesta</span>  
-   El navegador recibe el HTML y lo interpreta. Para el usuario no hay diferencia entre un HTML estático manual y uno generado dinámicamente por PHP.
-
----
-
-### Un ejemplo simple para visualizarlo
-
-Supongamos que escribes este código en tu servidor PHP:
-
+#### Ejemplo 1: Mensaje en texto plano
 \`\`\`php
 <?php
-$nombre = "Carlos";
-echo "<h1>Hola, " . $nombre . "</h1>";
+echo "¡Hola, bienvenido a PHP 8.3!";
 ?>
 \`\`\`
 
-Lo que el usuario y el navegador **jamás ven** es la variable \`$nombre\` ni la instrucción \`echo\`. Lo único que viaja por internet al navegador es esto:
-
-\`\`\`html
-<h1>Hola, Carlos</h1>
-\`\`\`
-
-Toda la lógica desaparece tras el procesamiento. Esto garantiza que puedas almacenar **credenciales de bases de datos, claves API y validaciones complejas** sin riesgo de filtración en el navegador.
-
----
-
-### ¿Por qué PHP y no otro lenguaje?
-
-Existen múltiples alternativas backend como <span class="text-emerald-400 font-semibold">Node.js</span>, <span class="text-sky-400 font-semibold">Python</span>, <span class="text-rose-400 font-semibold">Ruby</span> o <span class="text-amber-400 font-semibold">Java</span>. PHP destaca por ventajas estratégicas:
-
-- <span class="text-emerald-300 font-bold">Curva de entrada rápida</span>: Creación de páginas funcionales en minutos sin configuraciones abrumadoras.
-- <span class="text-sky-300 font-bold">Diseñado para la Web</span>: Nació específicamente para combinar lógica con marcas HTML de forma natural.
-- <span class="text-purple-300 font-bold">Ecosistema Gigante</span>: Gestor de paquetes con <span class="text-indigo-300 font-mono">Composer</span> y frameworks de nivel mundial como <span class="text-rose-400 font-bold">Laravel</span>.
-- <span class="text-amber-300 font-bold">Potencia en Producción</span>: Alimenta el **78% de internet**, incluyendo plataformas masivas como Wikipedia y WordPress.
-
-> **💡 PHP Moderno (8.0 en adelante):** PHP evolucionó drásticamente introduciendo compilación JIT (Just-In-Time), tipado estricto en parámetros, expresiones match y manejo de errores moderno. En este curso aprenderás exclusivamente **PHP 8.3 Moderno**.
-
----
-
-### ¿Dónde vive el código PHP en un proyecto real?
-
-En proyectos iniciales, la lógica PHP convive con HTML. En proyectos profesionales con <span class="text-rose-400 font-bold">Laravel</span>, el código se organiza en **arquitectura MVC (Modelo-Vista-Controlador)**. Sin embargo, la regla es universal: **el servidor procesa, el cliente solo recibe HTML**.
-
----
-
-### Tu primera instrucción: \`echo\`
-
-La instrucción \`echo\` es el comando fundamental para emitir respuestas hacia la salida del navegador.
-
-**Reglas esenciales que debes memorizar:**
-1. <span class="text-[#A5B4FC] font-semibold">Etiquetas PHP</span>: Abre con \`<?php\` y cierra con \`?>\` (se omite el cierre si el archivo contiene únicamente PHP).
-2. <span class="text-rose-400 font-semibold">Punto y coma (;)</span>: Toda instrucción en PHP debe terminar obligatoriamente con \`;\`. Omitirlo provocará un error de sintaxis (\`Parse error\`).
-3. <span class="text-emerald-400 font-semibold">Combinación con HTML</span>: Puedes imprimir texto o etiquetas HTML directamente.
-
-Ejemplo básico de impresión:
-
+#### Ejemplo 2: Emisión de etiqueta HTML dinámica
 \`\`\`php
 <?php
-echo "Hola, mundo";
+$usuario = "Carlos";
+echo "<h1>Bienvenido, " . $usuario . "</h1>";
+?>
 \`\`\`
 
-Impresión de etiquetas HTML dinámicas:
-
-\`\`\`php
-<?php
-echo "<h1>Bienvenido a PHP</h1>";
-\`\`\`
-
----
-
-### Reto práctico
-
-Modifica el código en el editor interactivo de abajo para que imprima exactamente el siguiente mensaje:
-
-\`¡PHP es un lenguaje moderno y rápido!\`
-
-*Recuerda: usa \`echo\`, coloca el texto entre comillas dobles, y finaliza la línea con punto y coma (\`;\`).*
-    `,
+</div>
+`,
     initialCode: `<?php
-// Modifica la línea de abajo para superar el reto:
-echo "¡Hola desde PHP!";
+// 🎯 RETO PRÁCTICO:
+// Usa la instrucción 'echo' para imprimir el mensaje exacto:
+// ¡PHP es un lenguaje moderno y rápido!
+
+// Escribe tu código PHP aquí abajo:
+
 `,
     solutionCode: `<?php
 echo "¡PHP es un lenguaje moderno y rápido!";
@@ -315,14 +140,13 @@ echo "¡PHP es un lenguaje moderno y rápido!";
     title: "La consola y etiquetas <?php ?>",
     moduleTitle: "01. Introducción",
     tableOfContents: [
-      { id: "etiquetas", label: "Etiquetas PHP" },
+      { id: "etiquetas", label: "Etiquetas PHP <?php ?>" },
       { id: "consola", label: "Ejecución en consola" },
+      { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto práctico" },
     ],
     content: `
 En PHP, todo el bloque de código debe ser delimitado entre las etiquetas **\`<?php\`** y **\`?>\`**.
-
----
 
 ### 📜 Estructura Estándar de Archivos PHP
 
@@ -334,8 +158,6 @@ echo "Ejecución dentro de la etiqueta PHP";
 \`\`\`
 
 > **💡 Consejo Profesional:** Si tu archivo **contiene solamente código PHP**, omite la etiqueta final \`?>\`. Esto previene fallos por espacios en blanco accidentales.
-
----
 
 ### 🎯 Tu Reto Práctico:
 Cambia la instrucción en el editor de abajo para imprimir:  
@@ -356,69 +178,227 @@ echo "Consola PHP 8.3 activada";
   },
 };
 
+LESSON_DATA["que-es-php"] = LESSON_DATA["hola-mundo"];
+
+function escapeHtml(str: string) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function highlightPhpCode(code: string) {
+  let text = escapeHtml(code.trim());
+
+  const comments: string[] = [];
+  const strings: string[] = [];
+
+  text = text.replace(/(\/\/[^\n]*|#[^\n]*)/g, (match) => {
+    comments.push(`<span class="text-slate-400 italic font-mono">${match}</span>`);
+    return `___CMT_${comments.length - 1}___`;
+  });
+
+  text = text.replace(/(&quot;[\s\S]*?&quot;|&#039;[\s\S]*?&#039;|"[^"]*"|'[^']*')/g, (match) => {
+    strings.push(`<span class="text-emerald-300 font-mono font-medium">${match}</span>`);
+    return `___STR_${strings.length - 1}___`;
+  });
+
+  text = text.replace(/(&lt;\?php|\?&gt;|&lt;\?=)/gi, '<span class="text-purple-400 font-extrabold font-mono">$1</span>');
+
+  text = text.replace(/(\$[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*)/g, '<span class="text-sky-300 font-bold font-mono">$1</span>');
+
+  text = text.replace(/\b(echo|print|if|else|elseif|return|function|class|public|private|protected|static|use|namespace|switch|case|break|default|match|true|false|null|new|extends|implements)\b/g, '<span class="text-pink-400 font-black font-mono">$1</span>');
+
+  text = text.replace(/\b(\d+)\b/g, '<span class="text-amber-400 font-bold font-mono">$1</span>');
+
+  strings.forEach((str, i) => {
+    text = text.replace(`___STR_${i}___`, str);
+  });
+  comments.forEach((cmt, i) => {
+    text = text.replace(`___CMT_${i}___`, cmt);
+  });
+
+  return text;
+}
+
 function formatLessonHtml(markdown: string) {
   return markdown
-    .replace(/```php([\s\S]*?)```/g, '<pre class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 font-mono text-xs text-[#A5B4FC] overflow-x-auto my-4 shadow-sm"><code>$1</code></pre>')
-    .replace(/```html([\s\S]*?)```/g, '<pre class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 font-mono text-xs text-emerald-300 overflow-x-auto my-4 shadow-sm"><code>$1</code></pre>')
-    .replace(/```([\s\S]*?)```/g, '<pre class="bg-slate-950 p-4 rounded-xl border border-slate-800/80 font-mono text-xs text-slate-200 overflow-x-auto my-4 shadow-sm"><code>$1</code></pre>')
-    .replace(/`([^`]+)`/g, '<code class="text-[#A5B4FC] bg-slate-900/90 px-1.5 py-0.5 rounded font-mono text-xs border border-[#777BB4]/20">$1</code>')
-    .replace(/^> (.*$)/gim, '<blockquote class="border-l-4 border-[#777BB4] bg-[#4F5D95]/15 p-4 rounded-r-xl text-slate-200 my-4 text-xs sm:text-sm font-normal leading-relaxed">$1</blockquote>')
-    .replace(/^### (.*$)/gim, '<h3 class="text-base font-bold text-white mt-7 mb-3 tracking-tight flex items-center gap-2">$1</h3>')
-    .replace(/^## (.*$)/gim, '<h2 class="text-lg font-black text-white mt-8 mb-4 tracking-tight border-b border-slate-800/60 pb-2">$1</h2>')
-    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-indigo-200 font-bold bg-[#4F5D95]/15 px-1.5 py-0.5 rounded border border-[#777BB4]/25">$1</strong>')
-    .replace(/^---/gim, '<hr class="border-slate-800/60 my-6"/>')
-    .replace(/\n\n/g, '<div class="h-2"></div>');
+    .replace(/```php([\s\S]*?)```/g, (_, code) => {
+      const highlighted = highlightPhpCode(code);
+      return `
+        <div class="my-6 rounded-2xl overflow-hidden border border-indigo-500/30 bg-[#080d1a] shadow-2xl">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 text-indigo-300 font-bold">script.php</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">PHP 8.3</span>
+          </div>
+          <pre class="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-100"><code>${highlighted}</code></pre>
+        </div>
+      `;
+    })
+    .replace(/```html([\s\S]*?)```/g, (_, code) => {
+      return `
+        <div class="my-6 rounded-2xl overflow-hidden border border-emerald-500/30 bg-[#061410] shadow-2xl">
+          <div class="flex items-center justify-between px-4 py-2 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono text-slate-400">
+            <span class="text-emerald-400 font-bold">HTML Output</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">HTML5</span>
+          </div>
+          <pre class="p-4 sm:p-5 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto leading-relaxed"><code>${escapeHtml(code.trim())}</code></pre>
+        </div>
+      `;
+    })
+    .replace(/```([\s\S]*?)```/g, (_, code) => {
+      return `
+        <div class="my-6 rounded-2xl overflow-hidden border border-slate-800 bg-slate-950 shadow-xl">
+          <pre class="p-4 sm:p-5 font-mono text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed"><code>${escapeHtml(code.trim())}</code></pre>
+        </div>
+      `;
+    })
+    .replace(/`([^`]+)`/g, (_, code) => {
+      return `<code class="text-[#A5B4FC] bg-indigo-950/60 px-2 py-0.5 rounded-md font-mono text-xs sm:text-sm font-semibold border border-indigo-500/30 shadow-xs">${escapeHtml(code)}</code>`;
+    })
+    .replace(/^\s*####\s*(.*$)/gim, '<h4 class="text-lg sm:text-xl font-extrabold text-indigo-300 mt-8 mb-3 tracking-tight flex items-center gap-2.5">$1</h4>')
+    .replace(/^\s*###\s*(.*$)/gim, '<h3 class="text-2xl sm:text-3xl font-black text-white mt-10 mb-4 tracking-tight border-l-4 border-indigo-500 pl-3.5 flex items-center gap-3">$1</h3>')
+    .replace(/^\s*##\s*(.*$)/gim, '<h2 class="text-3xl sm:text-4xl font-black text-white mt-12 mb-6 tracking-tight border-b-2 border-indigo-500/60 pb-3 flex items-center gap-3">$1</h2>')
+    .replace(/^\s*>\s*(.*$)/gim, '<blockquote class="border-l-4 border-indigo-400 bg-gradient-to-r from-indigo-950/50 via-purple-950/20 to-slate-900/40 p-4 sm:p-5 rounded-r-2xl text-slate-200 my-6 text-base sm:text-lg font-medium leading-relaxed shadow-lg">$1</blockquote>')
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-black">$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em class="text-slate-300 italic font-medium">$1</em>')
+    .replace(/^\s*-\s*(.*$)/gim, '<li class="ml-6 list-disc text-slate-200 my-2.5 text-base sm:text-lg leading-relaxed font-normal">$1</li>')
+    .replace(/^\s*---.*$/gim, '<div class="h-6"></div>')
+    .replace(/\n\n/g, '<div class="h-4"></div>');
 }
 
 export default function LessonPage({ params }: LessonPageProps) {
   const resolvedParams = use(params);
   const lesson = LESSON_DATA[resolvedParams.lessonSlug] || LESSON_DATA["hola-mundo"];
+  const isIntroLesson = resolvedParams.lessonSlug === "hola-mundo" || resolvedParams.lessonSlug === "que-es-php";
 
   return (
-    <div className="max-w-7xl mx-auto py-6 px-4 sm:px-6">
+    <div className="max-w-7xl mx-auto py-4 sm:py-6 px-4 sm:px-6 space-y-6">
+      {/* HEADER NAVIGATION & BREADCRUMBS */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold border border-slate-800 transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Volver a la portada / Curso</span>
+          </Link>
+
+          <span className="text-slate-600 hidden sm:inline">•</span>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-[#A5B4FC]">
+            <span>{lesson.moduleTitle}</span>
+            <span>/</span>
+            <span className="text-slate-400">Lección Interactiva</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <span className="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-mono font-bold border border-indigo-500/30 flex items-center gap-1.5">
+            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+            <span>+{lesson.xpReward} XP</span>
+          </span>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* CONTENIDO PRINCIPAL (FLUIDO Y SIN CAJAS RECARGADAS) */}
+        {/* CONTENIDO PRINCIPAL */}
         <div className="lg:col-span-8 xl:col-span-9 space-y-8">
           {/* TÍTULO CLEAN */}
-          <div>
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
+          <div className="space-y-3">
+            <h1 className="text-2xl sm:text-5xl font-black text-white tracking-tight leading-tight">
               {lesson.title}
             </h1>
+
+            {/* MOBILE QUICK NAVIGATION ACCORDION (SOLO EN CELULAR) */}
+            <details className="lg:hidden group rounded-2xl bg-slate-900/90 border border-indigo-500/30 p-3.5 space-y-2 shadow-lg">
+              <summary className="flex items-center justify-between font-mono text-xs font-bold text-indigo-300 cursor-pointer list-none select-none">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-indigo-400" />
+                  <span>📌 Índice rápido de la lección</span>
+                </div>
+                <span className="text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <div className="pt-2 border-t border-slate-800 space-y-2 text-xs font-medium">
+                {lesson.tableOfContents.map((item, idx) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className="flex items-center gap-2 text-slate-300 hover:text-white py-1 transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </details>
           </div>
 
-          {/* DIAGRAMA CLIENTE-SERVIDOR MINIMALISTA */}
-          {resolvedParams.lessonSlug === "hola-mundo" || resolvedParams.lessonSlug === "que-es-php" ? (
-            <div className="space-y-3 pt-1 pb-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#A5B4FC] block font-semibold">
-                Flujo de Ejecución Cliente - Servidor
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="p-3.5 rounded-xl bg-slate-900/30 border border-slate-800/60 flex items-center gap-3">
-                  <Globe className="w-5 h-5 text-sky-400 shrink-0" />
-                  <div>
-                    <span className="block text-xs font-bold text-slate-200">1. Navegador</span>
-                    <span className="text-[10px] text-slate-400 block">Petición HTTP</span>
-                  </div>
+          {/* NOTA CONCEPTUAL: HISTORIA Y CREADOR DE PHP */}
+          {isIntroLesson && (
+            <div id="nota-programar">
+              <LessonNoteBox
+                title="¿Cómo nació PHP y quién fue su creador?"
+                badge="Historia de PHP & Rasmus Lerdorf"
+                variant="indigo"
+              >
+                <p>
+                  En <strong className="text-[#A5B4FC] font-bold">1994</strong>, el programador danés-canadiense <strong className="text-white font-black">Rasmus Lerdorf</strong> creó un conjunto de herramientas en lenguaje C para registrar las visitas a su currículum en línea. Llamó a este proyecto <em>"Personal Home Page Tools"</em> (PHP). Con los años, la comunidad adoptó el lenguaje y evolucionó hacia <strong className="text-emerald-400 font-bold">PHP (Hypertext Preprocessor)</strong>, convirtiéndose en el motor backend que impulsa plataformas masivas como Wikipedia, WordPress y más del 78% de la web mundial.
+                </p>
+              </LessonNoteBox>
+            </div>
+          )}
+
+          {/* SIMULADOR INTERACTIVO 5 PASOS */}
+          {isIntroLesson && (
+            <div id="recorrido">
+              <InteractiveFlowSimulator />
+            </div>
+          )}
+
+          {/* VISOR DE TRANSFORMACIÓN SERVIDOR VS CLIENTE */}
+          {isIntroLesson && (
+            <div id="transformacion">
+              <CodeTransformationViewer />
+            </div>
+          )}
+
+          {/* SECCIÓN DE SEGURIDAD CON IMAGEN ILUSTRATIVA (FLUIDO SIN CUADROS) */}
+          {isIntroLesson && (
+            <div className="my-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-l-4 border-emerald-500 pl-4 py-2">
+              <div className="md:col-span-7 space-y-2">
+                <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-400">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <span>Seguridad Absoluta en Backend</span>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#4F5D95]/10 border border-[#777BB4]/30 flex items-center gap-3">
-                  <Server className="w-5 h-5 text-[#A5B4FC] shrink-0" />
-                  <div>
-                    <span className="block text-xs font-bold text-[#A5B4FC]">2. Servidor PHP</span>
-                    <span className="text-[10px] text-slate-300 block">Zend Engine procesa</span>
-                  </div>
-                </div>
-                <div className="p-3.5 rounded-xl bg-slate-900/30 border border-slate-800/60 flex items-center gap-3">
-                  <Terminal className="w-5 h-5 text-emerald-400 shrink-0" />
-                  <div>
-                    <span className="block text-xs font-bold text-slate-200">3. Resultado</span>
-                    <span className="text-[10px] text-slate-400 block">HTML devuelto al cliente</span>
-                  </div>
-                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                  ¿Por qué tu código PHP nunca se filtra?
+                </h3>
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
+                  A diferencia de JavaScript (que se envía íntegro al navegador), PHP procesa todo tras el cortafuegos del servidor. Las variables con credenciales, tokens de API y consultas a bases de datos son <strong className="text-emerald-300 font-bold">100% invisibles e inaccesibles</strong> para los usuarios finales.
+                </p>
+              </div>
+              <div className="md:col-span-5 relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-slate-900 shadow-xl">
+                <Image
+                  src="/images/php_security_shield.png"
+                  alt="Seguridad Backend PHP"
+                  width={600}
+                  height={400}
+                  className="w-full h-44 object-cover object-center"
+                />
               </div>
             </div>
-          ) : null}
+          )}
 
-          {/* TEXTO DE LA LECCIÓN COMPLETO */}
+          {/* TEXTO Y EXPLICACIONES DE LA LECCIÓN */}
           <div className="text-slate-300 space-y-4 text-sm sm:text-base leading-relaxed prose prose-invert max-w-none">
             <div
               dangerouslySetInnerHTML={{
@@ -427,18 +407,45 @@ export default function LessonPage({ params }: LessonPageProps) {
             />
           </div>
 
+          {/* EXAMEN INTERACTIVO DE EVALUACIÓN */}
+          <div id="examen-interactivo">
+            <InteractiveQuiz xpReward={lesson.xpReward} />
+          </div>
+
           {/* EDITOR INTERACTIVO (playground.php) AL FINAL DEL CONTENIDO */}
-          <div className="space-y-4 pt-6 border-t border-slate-800/60">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-[#A5B4FC]" />
-                <h3 className="text-sm font-bold text-white tracking-tight">
-                  playground.php
-                </h3>
+          <div id="reto-practico" className="space-y-4 pt-8 border-t border-slate-800/80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Terminal className="w-5 h-5 text-indigo-400" />
+                  <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                    🎯 Reto Práctico: Escribe tu primera instrucción PHP
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 font-normal">
+                  Escribe tu código dentro de <code className="text-indigo-300 font-mono">playground.php</code> y haz clic en <strong>Ejecutar</strong> para evaluar tu solución.
+                </p>
               </div>
-              <span className="text-[11px] font-mono text-slate-500">
-                Entorno PHP 8.3 Wasm
+
+              <span className="self-start sm:self-auto px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold border border-emerald-500/30 shrink-0">
+                🏆 +25 XP Recompensa
               </span>
+            </div>
+
+            {/* CONSIGNA CLARA DEL RETO */}
+            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+              <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider block">
+                📋 Consigna para el alumno:
+              </span>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                Utilizando la instrucción <code className="text-indigo-300 font-mono">echo</code> aprendida en esta lección, escribe el código PHP para imprimir en pantalla el siguiente texto exacto:
+              </p>
+              <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300 font-bold select-all">
+                ¡PHP es un lenguaje moderno y rápido!
+              </div>
+              <p className="text-xs text-slate-400 font-normal">
+                <em>💡 Consejo: Inicia tu instrucción con <code className="text-indigo-300 font-mono">echo</code>, encierra el texto entre comillas dobles y finaliza obligatoriamente con punto y coma <code className="text-indigo-300 font-mono">;</code>.</em>
+              </p>
             </div>
 
             <PHPPlayground
@@ -450,7 +457,7 @@ export default function LessonPage({ params }: LessonPageProps) {
           </div>
         </div>
 
-        {/* BARRA LATERAL DERECHA (MINIMALISTA CON LÍNEA GUÍA) */}
+        {/* BARRA LATERAL DERECHA */}
         <div className="lg:col-span-4 xl:col-span-3">
           <div className="sticky top-20 border-l border-slate-800/80 pl-6 space-y-8">
             {/* SECCIÓN 1: EN ESTA LECCIÓN */}
