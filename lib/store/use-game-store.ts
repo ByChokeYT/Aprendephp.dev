@@ -11,11 +11,13 @@ export interface GameState {
   streak: number;
   lastActiveDate: string | null;
   completedLessons: string[];
+  completedQuizzes: string[];
   unlockedAchievements: Record<string, string>; // achievementId -> unlockedAt
   
   // Acciones
   addXp: (amount: number) => void;
   completeLesson: (lessonSlug: string, xpReward: number) => void;
+  completeQuiz: (lessonSlug: string, xpReward: number) => boolean;
   unlockAchievement: (achievementId: string) => boolean; // retorna true si se acaba de desbloquear por primera vez
   checkStreak: () => void;
   resetProgress: () => void;
@@ -38,6 +40,7 @@ export const useGameStore = create<GameState>()(
       streak: 1,
       lastActiveDate: new Date().toISOString().split("T")[0],
       completedLessons: [],
+      completedQuizzes: [],
       unlockedAchievements: {
         "1": "Hoy", // Hola Elefante desbloqueado por defecto para el onboarding
       },
@@ -47,7 +50,7 @@ export const useGameStore = create<GameState>()(
       },
 
       completeLesson: (lessonSlug, xpReward) => {
-        const { completedLessons, unlockedAchievements, addXp } = get();
+        const { completedLessons, addXp } = get();
         const alreadyCompleted = completedLessons.includes(lessonSlug);
 
         if (!alreadyCompleted) {
@@ -57,13 +60,28 @@ export const useGameStore = create<GameState>()(
           addXp(xpReward);
 
           // Lógica de desbloqueo automático de logros según la lección
-          if (lessonSlug === "hola-mundo") {
+          if (lessonSlug === "hola-mundo" || lessonSlug === "que-es-php") {
             get().unlockAchievement("1"); // Hola Elefante
           }
-          if (lessonSlug === "match-expression") {
+          if (lessonSlug === "match-expression" || lessonSlug === "switch-y-match") {
             get().unlockAchievement("2"); // Match Master
           }
+          if (lessonSlug === "parametros-y-tipado-estricto") {
+            get().unlockAchievement("3"); // Strict Types Hero
+          }
         }
+      },
+
+      completeQuiz: (lessonSlug, xpReward) => {
+        const completedQuizzes = get().completedQuizzes ?? [];
+        if (completedQuizzes.includes(lessonSlug)) {
+          return false;
+        }
+        set({
+          completedQuizzes: [...completedQuizzes, lessonSlug],
+        });
+        get().addXp(xpReward);
+        return true;
       },
 
       unlockAchievement: (achievementId) => {
@@ -117,6 +135,7 @@ export const useGameStore = create<GameState>()(
           streak: 1,
           lastActiveDate: new Date().toISOString().split("T")[0],
           completedLessons: [],
+          completedQuizzes: [],
           unlockedAchievements: {},
         });
       },

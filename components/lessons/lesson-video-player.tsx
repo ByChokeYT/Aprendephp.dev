@@ -35,8 +35,14 @@ export function LessonVideoPlayer({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [showSettings, setShowSettings] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number | null>(null);
+
+  const showNotice = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 2200);
+  };
 
   // Subtitles / Captions based on timestamp
   const getSubtitleText = (time: number) => {
@@ -170,17 +176,19 @@ export function LessonVideoPlayer({
           </div>
 
           <button
-            onClick={() => {
-              if (typeof window !== "undefined") {
-                alert("Guardando video para ver sin conexión...");
-              }
-            }}
+            onClick={() => showNotice("Descarga sin conexión disponible próximamente.")}
             className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 font-medium transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Descargar vídeo</span>
           </button>
         </div>
+
+        {notice && (
+          <div className="absolute top-14 right-4 z-30 px-3 py-1.5 rounded-lg bg-slate-900/95 border border-indigo-500/40 text-indigo-200 text-xs font-medium shadow-xl">
+            {notice}
+          </div>
+        )}
       </div>
 
       {/* VIDEO PLAYER CONTROLS BAR */}
@@ -291,11 +299,7 @@ export function LessonVideoPlayer({
 
             {/* PICTURE IN PICTURE MOCK */}
             <button
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  alert("Modo Picture-in-Picture activado.");
-                }
-              }}
+              onClick={() => showNotice("Modo Picture-in-Picture disponible próximamente.")}
               className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
               title="Picture in Picture"
             >

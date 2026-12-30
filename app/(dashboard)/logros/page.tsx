@@ -113,18 +113,18 @@ export default function LogrosPage() {
 
 
   return (
-    <div className="space-y-8 py-4">
+    <div className="space-y-6 sm:space-y-8 py-2 sm:py-4">
       {/* Header section */}
-      <div className="glass-panel p-8 rounded-3xl border border-slate-800 space-y-6 relative overflow-hidden">
+      <div className="glass-panel p-5 sm:p-8 rounded-3xl border border-slate-800 space-y-5 sm:space-y-6 relative overflow-hidden">
         <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 relative z-10">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold mb-3">
               <Trophy className="w-4 h-4 text-amber-400" />
-              <span>Galería de Logros & Medallas</span>
+              <span>Galería de Logros &amp; Medallas</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
               Tus Trofeos e Insignias
             </h1>
             <p className="text-sm text-slate-400 mt-1 max-w-xl">
@@ -133,17 +133,17 @@ export default function LogrosPage() {
           </div>
 
           {/* Stats Badges */}
-          <div className="flex items-center gap-3">
-            <div className="glass-panel px-5 py-3 rounded-2xl border border-slate-700/80 text-center">
+          <div className="grid grid-cols-2 md:flex items-center gap-3 w-full md:w-auto">
+            <div className="glass-panel px-4 sm:px-5 py-3 rounded-2xl border border-slate-700/80 text-center">
               <span className="text-xs text-slate-400 block font-medium">Trofeos</span>
-              <span className="text-2xl font-black text-amber-400 font-mono">
+              <span className="text-xl sm:text-2xl font-black text-amber-400 font-mono">
                 {unlockedCount} / {INITIAL_ACHIEVEMENTS.length}
               </span>
             </div>
 
-            <div className="glass-panel px-5 py-3 rounded-2xl border border-slate-700/80 text-center">
+            <div className="glass-panel px-4 sm:px-5 py-3 rounded-2xl border border-slate-700/80 text-center">
               <span className="text-xs text-slate-400 block font-medium">XP Total</span>
-              <span className="text-2xl font-black text-indigo-400 font-mono">
+              <span className="text-xl sm:text-2xl font-black text-indigo-400 font-mono">
                 {xp} XP
               </span>
             </div>

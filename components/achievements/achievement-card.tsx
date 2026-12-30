@@ -1,7 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { Lock, Sparkles, Trophy, CheckCircle } from "lucide-react";
+import { Lock, Trophy, CheckCircle } from "lucide-react";
 
 export type RarityType = "BRONZE" | "SILVER" | "GOLD" | "DIAMOND";
 
@@ -63,6 +64,8 @@ export function AchievementCard({
   unlockedAt,
 }: AchievementProps) {
   const style = rarityStyles[rarity] || rarityStyles.BRONZE;
+  const [imgError, setImgError] = useState(false);
+  const hasValidImage = Boolean(badgeImageUrl) && badgeImageUrl !== "/achievements/default-badge.png" && !imgError;
 
   return (
     <div
@@ -94,7 +97,7 @@ export function AchievementCard({
 
           {/* Custom Image Badge Artwork */}
           <div className="relative w-16 h-16 flex items-center justify-center">
-            {badgeImageUrl && badgeImageUrl !== "/achievements/default-badge.png" ? (
+            {hasValidImage ? (
               <Image
                 src={badgeImageUrl}
                 alt={title}
@@ -103,17 +106,13 @@ export function AchievementCard({
                 className={`object-contain transition-transform duration-300 group-hover:scale-110 ${
                   unlocked ? "" : "opacity-40"
                 }`}
-                onError={(e) => {
-                  // Fallback icon if custom image not yet uploaded
-                  e.currentTarget.style.display = "none";
-                }}
+                onError={() => setImgError(true)}
               />
-            ) : null}
-
-            {/* Fallback Trophy Icon if Image is missing */}
-            <div className={`flex items-center justify-center ${unlocked ? style.text : "text-slate-600"}`}>
-              <Trophy className="w-10 h-10" />
-            </div>
+            ) : (
+              <div className={`flex items-center justify-center ${unlocked ? style.text : "text-slate-600"}`}>
+                <Trophy className="w-10 h-10" />
+              </div>
+            )}
           </div>
 
           {/* Lock Overlay if locked */}

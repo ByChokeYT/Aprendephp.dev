@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./globals.css";
 import Image from "next/image";
-import { Share2, Heart } from "lucide-react";
+import { Share2, Heart, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { CommandPalette } from "@/components/ui/command-palette";
+import { InteractiveGridBackground } from "@/components/ui/interactive-grid-background";
 
 export default function RootLayout({
   children,
@@ -13,6 +14,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [copiedToast, setCopiedToast] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const handleShare = async () => {
+    if (typeof window === "undefined") return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedToast(true);
+      setTimeout(() => setCopiedToast(false), 2200);
+    } catch {
+      // Fallback silencioso si el navegador bloquea el portapapeles
+    }
+  };
 
   return (
     <html lang="es" className="dark">
@@ -30,17 +54,20 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
       </head>
-      <body className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
+      <body className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200 relative">
+        {/* Global Interactive Blueprint Grid Background */}
+        <InteractiveGridBackground />
+
         {/* Navigation Bar */}
         <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
 
         {/* Main Content Area */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <main className="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
           {children}
         </main>
 
         {/* Footer (Centrado & Personalizado con Iconos Vectoriales) */}
-        <footer className="w-full border-t border-slate-800/80 py-8 text-center text-xs text-slate-400 glass-panel mt-16">
+        <footer className="relative z-10 w-full border-t border-slate-800/80 py-8 text-center text-xs text-slate-400 glass-panel mt-16">
           <div className="max-w-4xl mx-auto px-4 flex flex-col items-center justify-center gap-3">
             <div className="flex items-center justify-center gap-2">
               <Image
@@ -69,16 +96,20 @@ export default function RootLayout({
               <span className="text-slate-600">·</span>
 
               <button
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    navigator.clipboard.writeText(window.location.href);
-                    alert("¡Enlace copiado al portapapeles!");
-                  }
-                }}
+                onClick={handleShare}
                 className="flex items-center gap-1.5 hover:text-indigo-400 transition-colors"
               >
-                <Share2 className="w-3.5 h-3.5 text-sky-400" />
-                <span>Compartir</span>
+                {copiedToast ? (
+                  <>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">¡Copiado!</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-3.5 h-3.5 text-sky-400" />
+                    <span>Compartir</span>
+                  </>
+                )}
               </button>
 
               <span className="text-slate-600">·</span>
@@ -98,6 +129,14 @@ export default function RootLayout({
           isOpen={isCommandPaletteOpen}
           onClose={() => setIsCommandPaletteOpen(false)}
         />
+
+        {/* Inline Share Toast */}
+        {copiedToast && (
+          <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-slate-900 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <span>¡Enlace copiado al portapapeles!</span>
+          </div>
+        )}
       </body>
     </html>
   );

@@ -154,7 +154,7 @@ export function InteractiveFlowSimulator() {
       </div>
 
       {/* PROGRESS STEPPER BAR (SWIPEABLE ON MOBILE) */}
-      <div className="flex overflow-x-auto sm:grid sm:grid-cols-5 gap-2 pb-1 sm:pb-0 no-scrollbar select-none">
+      <div className="flex overflow-x-auto snap-x snap-mandatory sm:grid sm:grid-cols-5 gap-2 pb-1 sm:pb-0 no-scrollbar select-none">
         {STEPS.map((step, idx) => {
           const isActive = idx === activeStep;
           const isPassed = idx < activeStep;
@@ -164,7 +164,7 @@ export function InteractiveFlowSimulator() {
             <button
               key={step.id}
               onClick={() => setActiveStep(idx)}
-              className={`min-w-[85px] sm:min-w-0 p-2.5 sm:p-3 rounded-xl text-left transition-all duration-200 flex flex-col items-center sm:items-start gap-1.5 shrink-0 group relative ${
+              className={`min-w-[88px] snap-start sm:min-w-0 p-2.5 sm:p-3 rounded-xl text-left transition-all duration-200 flex flex-col items-center sm:items-start gap-1.5 shrink-0 group relative ${
                 isActive
                   ? "bg-indigo-950/60 text-white border border-indigo-500/50 shadow-md"
                   : isPassed

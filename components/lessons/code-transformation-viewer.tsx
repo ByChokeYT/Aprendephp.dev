@@ -106,12 +106,12 @@ export function CodeTransformationViewer() {
             </div>
 
             {/* RENDERED PREVIEW */}
-            <div className="pt-2 border-t border-slate-800/60 flex items-center gap-3 text-xs">
+            <div className="pt-2 border-t border-slate-800/60 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 text-xs">
               <span className="text-slate-400 font-mono font-semibold shrink-0">
                 Resultado visual en pantalla:
               </span>
               <div
-                className="p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 flex-1"
+                className="p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-slate-100 flex-1 overflow-x-auto"
                 dangerouslySetInnerHTML={{ __html: item.renderedPreview }}
               />
             </div>

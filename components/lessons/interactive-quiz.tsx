@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Award,
 } from "lucide-react";
+import { useGameStore } from "@/lib/store/use-game-store";
 
 export interface Question {
   id: number;
@@ -25,6 +26,7 @@ export interface Question {
 interface InteractiveQuizProps {
   questions?: Question[];
   xpReward?: number;
+  lessonSlug?: string;
 }
 
 const DEFAULT_QUESTIONS: Question[] = [
@@ -65,12 +67,15 @@ const DEFAULT_QUESTIONS: Question[] = [
 export function InteractiveQuiz({
   questions = DEFAULT_QUESTIONS,
   xpReward = 25,
+  lessonSlug = "hola-mundo",
 }: InteractiveQuizProps) {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [score, setScore] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
+  const [earnedXp, setEarnedXp] = useState(false);
+  const { completeQuiz } = useGameStore();
 
   const currentQ = questions[currentQuestionIndex];
 
@@ -96,7 +101,8 @@ export function InteractiveQuiz({
       setIsAnswered(false);
     } else {
       setIsCompleted(true);
-      // Trigger confetti if score is full or high
+      const awarded = completeQuiz(lessonSlug, xpReward);
+      setEarnedXp(awarded);
       confetti({
         particleCount: 100,
         spread: 70,
@@ -111,28 +117,29 @@ export function InteractiveQuiz({
     setIsAnswered(false);
     setScore(0);
     setIsCompleted(false);
+    setEarnedXp(false);
   };
 
   return (
-    <div className="w-full my-8 p-6 rounded-2xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-slate-950 border border-[#777BB4]/40 shadow-2xl space-y-6">
+    <div className="w-full my-6 sm:my-8 p-4 sm:p-6 rounded-2xl bg-gradient-to-b from-slate-900/90 via-slate-950 to-slate-950 border border-[#777BB4]/40 shadow-2xl space-y-5 sm:space-y-6">
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-[#4F5D95]/30 text-[#A5B4FC] border border-[#777BB4]/40">
+          <div className="p-2 rounded-xl bg-[#4F5D95]/30 text-[#A5B4FC] border border-[#777BB4]/40 shrink-0">
             <HelpCircle className="w-5 h-5" />
           </div>
           <div>
             <span className="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-mono font-bold uppercase tracking-wider border border-purple-500/30">
               Evaluación Práctica
             </span>
-            <h3 className="text-lg font-black text-white tracking-tight mt-0.5">
+            <h3 className="text-base sm:text-lg font-black text-white tracking-tight mt-0.5">
               Examen interactivo
             </h3>
           </div>
         </div>
 
         {!isCompleted && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
             <span className="text-xs font-mono text-slate-400 font-medium">
               Pregunta <strong className="text-white">{currentQuestionIndex + 1}</strong> de {questions.length}
             </span>
@@ -229,14 +236,14 @@ export function InteractiveQuiz({
               <button
                 disabled={selectedOption === null}
                 onClick={handleCheckAnswer}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#4F5D95] to-indigo-600 hover:from-[#4F5D95]/90 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-lg shadow-indigo-500/20"
+                className="w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-[#4F5D95] to-indigo-600 hover:from-[#4F5D95]/90 hover:to-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition-all shadow-lg shadow-indigo-500/20"
               >
                 Comprobar respuesta
               </button>
             ) : (
               <button
                 onClick={handleNextQuestion}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-500/20"
+                className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 sm:py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-500/20"
               >
                 <span>
                   {currentQuestionIndex < questions.length - 1
@@ -250,26 +257,32 @@ export function InteractiveQuiz({
         </div>
       ) : (
         /* QUIZ COMPLETED SUMMARY CARD */
-        <div className="text-center py-8 space-y-5">
+        <div className="text-center py-6 sm:py-8 space-y-5">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 shadow-2xl">
             <Award className="w-10 h-10 animate-bounce" />
           </div>
 
           <div className="space-y-2">
-            <h4 className="text-2xl font-black text-white tracking-tight">
+            <h4 className="text-xl sm:text-2xl font-black text-white tracking-tight">
               ¡Examen Completado con Éxito!
             </h4>
             <p className="text-sm text-slate-300">
               Has acertado <strong className="text-emerald-400 font-bold">{score}</strong> de{" "}
-              {questions.length} preguntas. ¡Has ganado{" "}
-              <span className="text-amber-400 font-bold">+{xpReward} XP</span>!
+              {questions.length} preguntas.{" "}
+              {earnedXp ? (
+                <>
+                  ¡Has ganado <span className="text-amber-400 font-bold">+{xpReward} XP</span>!
+                </>
+              ) : (
+                <span className="text-slate-400">Ya habías cobrado la recompensa de este examen.</span>
+              )}
             </p>
           </div>
 
-          <div className="pt-4 flex items-center justify-center gap-3">
+          <div className="pt-2 sm:pt-4 flex items-center justify-center gap-3">
             <button
               onClick={handleReset}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition-colors"
+              className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Volver a intentarlo</span>
