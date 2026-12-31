@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useGameStore } from "@/lib/store/use-game-store";
+import { PhpHeroTitle } from "@/components/ui/php-hero-title";
 import { Terminal, Trophy, Sparkles, Code, CheckCircle, Zap, Shield, BookOpen, ChevronRight, Flame, Github, GitBranch, Layers, Box, Database, Code2, ShieldAlert, Globe } from "lucide-react";
 
 export default function LandingPage() {
@@ -25,17 +26,17 @@ export default function LandingPage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[220px] bg-gradient-to-r from-[#4F5D95]/30 via-[#777BB4]/25 to-[#4F5D95]/30 blur-[90px] pointer-events-none rounded-full" />
 
         {/* Hero Title */}
-        <h1 className="relative z-10 text-3xl sm:text-5xl font-black tracking-tight text-white max-w-3xl leading-tight">
-          Aprende <span className="text-[#8892bf] font-black drop-shadow-sm">PHP Moderno</span> de forma interactiva y práctica
-        </h1>
+        <div className="php-enter php-delay-1 relative z-10 w-full">
+          <PhpHeroTitle />
+        </div>
 
         {/* Subtitle */}
-        <p className="relative z-10 text-sm sm:text-base text-slate-300 max-w-xl font-normal leading-relaxed">
+        <p className="php-enter php-delay-2 relative z-10 text-sm sm:text-base text-slate-300 max-w-xl font-normal leading-relaxed">
           Curso gratuito con ejercicios prácticos paso a paso. Sin registro obligatorio, sin costes ocultos.
         </p>
 
         {/* 3 PESTAÑAS HERMOSAS Y MINIMALISTAS */}
-        <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1 sm:pt-2">
+        <div className="php-enter php-delay-3 relative z-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1 sm:pt-2">
           <div className="flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-slate-300 text-xs font-medium">
             <CheckCircle className="w-3.5 h-3.5 text-indigo-400" />
             <span>+55 clases</span>
@@ -51,7 +52,7 @@ export default function LandingPage() {
         </div>
 
         {/* CTA principal + acceso rápido */}
-        <div className="relative z-10 pt-3 sm:pt-4 flex flex-col items-center gap-3 w-full max-w-md sm:max-w-none">
+        <div className="php-enter php-delay-4 relative z-10 pt-3 sm:pt-4 flex flex-col items-center gap-3 w-full max-w-md sm:max-w-none">
           <Link
             href="/aprende/01-fundamentos/hola-mundo"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F5D95] to-indigo-600 hover:from-[#5d6cae] hover:to-indigo-500 text-white text-sm font-bold shadow-lg shadow-indigo-500/20 transition-all"
@@ -95,7 +96,7 @@ export default function LandingPage() {
       <section className="pt-2 sm:pt-4 pb-12 sm:pb-16 max-w-5xl mx-auto px-1 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {/* MÓDULO 01: INTRODUCCIÓN */}
-          <div className="relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-4 relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               01
             </span>
@@ -143,7 +144,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 02: ESTRUCTURAS DE CONTROL */}
-          <div className="relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-5 relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               02
             </span>
@@ -188,7 +189,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 03: FUNCIONES */}
-          <div className="relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-6 relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               03
             </span>
@@ -233,7 +234,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 04: ARRAYS */}
-          <div className="relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-7 relative p-5 rounded-2xl bg-slate-900/30 sm:bg-transparent border border-slate-800/60 sm:border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               04
             </span>
@@ -250,7 +251,7 @@ export default function LandingPage() {
                 Almacena y manipula colecciones de datos indexados y asociativos.
               </p>
 
-              <ul className="space-y-1.5 pt-1">
+              <ul className="space-y-1 pt-1">
                 {[
                   { slug: "que-son-los-arrays", label: "¿Qué son los Arrays en PHP?" },
                   { slug: "metodos-array-map-filter-reduce", label: "Métodos de manipulación (array_map, filter, reduce)" },
@@ -262,7 +263,7 @@ export default function LandingPage() {
                   <li key={item.slug}>
                     <Link
                       href={`/aprende/04-arrays/${item.slug}`}
-                      className="flex items-center gap-2 text-[12px] font-medium text-slate-300 hover:text-white transition-colors"
+                      className="flex items-center gap-2 py-1.5 sm:py-1 text-[13px] sm:text-[12px] font-medium text-white hover:text-[#A5B4FC] transition-colors group/item"
                     >
                       {isDone(item.slug) ? (
                         <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -278,7 +279,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 05: OBJETOS (POO) */}
-          <div className="relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-8 relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               05
             </span>
@@ -349,7 +350,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 06: MANEJO DE ERRORES */}
-          <div className="relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-9 relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               06
             </span>
@@ -390,7 +391,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 07: WEB Y FORMULARIOS */}
-          <div className="relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-10 relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               07
             </span>
@@ -443,7 +444,7 @@ export default function LandingPage() {
           </div>
 
           {/* MÓDULO 08: BASES DE DATOS & LARAVEL */}
-          <div className="relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
+          <div className="php-enter php-delay-11 relative p-5 rounded-2xl bg-transparent border border-transparent hover:border-[#777BB4]/60 hover:bg-slate-900/80 hover:shadow-[0_0_25px_rgba(119,123,180,0.18)] hover:-translate-y-1 transition-all duration-300 overflow-hidden group space-y-3">
             <span className="absolute top-3.5 right-4 text-4xl font-black text-slate-800/30 group-hover:text-[#A5B4FC]/20 transition-colors duration-300 select-none pointer-events-none font-mono">
               08
             </span>

@@ -1929,36 +1929,76 @@ echo formatear(100, $moneda);
     tableOfContents: [
       { id: "anatomia-array", label: "Anatomía: HashTable ordenada" },
       { id: "inspector-hash", label: "Indexado vs Asociativo" },
-      { id: "sintaxis-arrays", label: "Operaciones esenciales" },
+      { id: "sintaxis-arrays", label: "Operaciones y Spread (...)" },
+      { id: "trampas-arrays", label: "Trampas reales: huecos y JSON" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
     content: `
 <div id="sintaxis-arrays" class="space-y-4">
 
-### Operaciones esenciales con arrays
+### Operaciones esenciales y sintaxis moderna (PHP 8.1+)
 
 \`\`\`php
 <?php
 // Array indexado (claves 0, 1, 2...)
 $stack = ["PHP", "MySQL"];
-$stack[] = "Redis"; // Añade al final (índice 2)
+$stack[] = "Redis"; // Inserta al final en O(1)
 
-// Array asociativo (clave => valor)
+// Array asociativo (ideal para respuestas JSON o filas de BD)
 $perfil = [
     "nombre" => "Ana",
+    "rol" => "Backend",
     "nivel" => 3,
 ];
 
-echo $perfil["nombre"] . " usa " . $stack[2];
-echo " (" . count($stack) . " herramientas)";
+// Spread operator (...) para combinar sin mutar el original
+$extras = ["Docker", "Nginx"];
+$infra = [...$stack, ...$extras];
+
+echo $perfil["nombre"] . " domina " . count($infra) . " tecnologías";
 \`\`\`
 
-- **\`$arr[] = $valor;\`** agrega un elemento al final sin calcular el índice.
-- **\`count($arr)\`** devuelve la cantidad total de elementos.
-- **\`implode(", ", $arr)\`** une los valores en un string listo para imprimir.
+- **\`$arr[] = $valor;\`**: la forma más rápida e idiomática de añadir al final (más rápida que \`array_push()\` para un solo elemento).
+- **\`count($arr)\`**: devuelve el total de entradas en tiempo constante **O(1)** porque Zend Engine guarda el contador en la cabecera.
+- **\`[...$a, ...$b]\`**: combina arrays de forma limpia y legible (soporta claves de texto desde **PHP 8.1**).
+- **\`implode(", ", $arr)\`** y **\`explode(",", $texto)\`**: convierten entre array y texto al instante.
 
-> **Nota técnica:** PHP mantiene el orden exacto de inserción tanto en arrays indexados como asociativos.
+#### Arrays multidimensionales (el pan de cada día en APIs)
+
+\`\`\`php
+<?php
+$usuarios = [
+    ["id" => 1, "nombre" => "Ana", "activo" => true],
+    ["id" => 2, "nombre" => "Luis", "activo" => false],
+];
+
+echo $usuarios[0]["nombre"]; // Ana
+\`\`\`
+
+</div>
+
+<div id="trampas-arrays" class="space-y-4">
+
+### Trampas reales que sorprenden en producción
+
+\`\`\`php
+<?php
+$items = ["a", "b", "c"];
+unset($items[1]); // Borra "b", pero NO reindexa: claves [0, 2]
+
+// json_encode() lo convierte en OBJETO {"0":"a","2":"c"} en vez de lista!
+$comoLista = array_values($items); // Reindexa a [0, 1] -> ["a","c"]
+
+// En PHP 8.1+ puedes comprobar si es una lista secuencial real:
+// array_is_list($items)     -> false
+// array_is_list($comoLista) -> true
+\`\`\`
+
+- **\`unset($arr[1])\`** deja un hueco en los índices; usa **\`array_values($arr)\`** antes de serializar a JSON si tu frontend espera un array \`[...]\`.
+- **\`isset($arr["clave"])\`** devuelve \`false\` si el valor es **\`null\`**, aunque la clave exista. Usa **\`array_key_exists("clave", $arr)\`** cuando \`null\` sea un valor válido.
+
+> **Nota técnica:** PHP mantiene siempre el orden exacto de inserción tanto en arrays indexados como asociativos. Además usa **Copy-on-Write**: pasar un array grande a una función no copia la memoria hasta que alguien lo modifica.
 
 </div>
     `,
@@ -2027,6 +2067,7 @@ echo implode(" - ", $herramientas);
       { id: "pipeline-funcional", label: "Línea de montaje funcional" },
       { id: "simulador-pipeline", label: "Enciende cada estación" },
       { id: "resumen-metodos", label: "Orden de argumentos" },
+      { id: "casos-pipeline", label: "Patrones reales y trucos" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
@@ -2046,11 +2087,34 @@ $total = array_reduce($altos, fn($acc, $p) => $acc + $p, 0);
 echo $total; // 250
 \`\`\`
 
-- **\`array_map($fn, $arr)\`**: transforma cada elemento y devuelve un array de igual tamaño.
-- **\`array_filter($arr, $fn)\`**: conserva solo los elementos cuyo callback devuelve \`true\` (manteniendo sus claves).
-- **\`array_reduce($arr, $fn, $inicial)\`**: acumula todo el array en un único valor final.
+- **\`array_map($fn, $arr)\`**: transforma cada elemento y devuelve un array de **igual tamaño**. El callback va **primero**.
+- **\`array_filter($arr, $fn)\`**: conserva solo los elementos cuyo callback devuelve \`true\`. El array va **primero**.
+- **\`array_reduce($arr, $fn, $inicial)\`**: acumula toda la colección en **un único valor final**. El array va **primero**.
 
-> **Ventaja de arquitectura:** Ninguna de las tres modifica el array original; siempre obtienes datos predecibles.
+</div>
+
+<div id="casos-pipeline" class="space-y-4">
+
+### Trucos profesionales en PHP 8.3
+
+- **Callbacks por nombre:** cuando ya existe una función nativa o propia, pásala como string sin envolverla en un arrow function:
+
+\`\`\`php
+<?php
+$nombres = ["  ana ", " luis", "SOFIA  "];
+
+// Limpia espacios y convierte a mayúsculas
+$limpios = array_map("trim", $nombres);
+$mayus = array_map("strtoupper", $limpios);
+
+echo implode(", ", $mayus); // ANA, LUIS, SOFIA
+\`\`\`
+
+- **Limpiar valores vacíos en una línea:** llamar a \`array_filter($arr)\` **sin callback** descarta automáticamente \`null\`, \`""\`, \`false\`, \`0\` y \`[]\`.
+- **Cuidado con las claves al filtrar:** \`array_filter()\` conserva las claves originales (\`[0 => 20, 3 => 60]\`). Si vas a devolver ese array en una API JSON, envuélvelo en **\`array_values(array_filter(...))\`**.
+- **¿Cuándo preferir \`array_reduce\`?** Cuando quieres construir un resultado distinto a la lista original: un total monetario, una cadena HTML, o agrupar elementos en un nuevo diccionario asociativo.
+
+> **Ventaja de arquitectura:** Ninguna de las tres modifica el array original; tu código es declarativo, fácil de leer y libre de efectos secundarios ocultos.
 
 </div>
     `,
@@ -2122,6 +2186,7 @@ echo $total;
       { id: "cinta-foreach", label: "Por qué usar foreach" },
       { id: "simulador-foreach", label: "Avanza el puntero paso a paso" },
       { id: "ejemplo-foreach", label: "Recorrido con clave y valor" },
+      { id: "foreach-avanzado", label: "Control de flujo y referencias" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
@@ -2135,6 +2200,7 @@ echo $total;
 $productos = [
     "CPU" => 250,
     "RAM" => 80,
+    "SSD" => 110,
 ];
 
 foreach ($productos as $nombre => $precio) {
@@ -2143,8 +2209,33 @@ foreach ($productos as $nombre => $precio) {
 \`\`\`
 
 - Usa **\`foreach ($arr as $valor)\`** cuando solo necesitas cada elemento.
-- Usa **\`foreach ($arr as $clave => $valor)\`** cuando también necesitas la clave.
-- Respeta siempre el orden interno y permite control con \`break;\` y \`continue;\`.
+- Usa **\`foreach ($arr as $clave => $valor)\`** cuando también necesitas identificar su clave.
+- A diferencia de un \`for\` clásico, **no falla** si el array tiene claves de texto o índices con huecos tras un \`unset()\`.
+
+</div>
+
+<div id="foreach-avanzado" class="space-y-4">
+
+### Control de flujo y el famoso bug de las referencias
+
+\`\`\`php
+<?php
+$usuarios = ["Ana", "Bot", "Carlos"];
+
+foreach ($usuarios as $nombre) {
+    if ($nombre === "Bot") {
+        continue; // Salta esta iteración y sigue con la siguiente
+    }
+    echo "$nombre ";
+}
+// Salida: Ana Carlos
+\`\`\`
+
+- **\`continue;\`** omite el elemento actual y pasa al siguiente (ideal para filtrar con claridad).
+- **\`break;\`** detiene el bucle al instante (ahorra trabajo cuando ya encontraste lo que buscabas).
+- **\`foreach ($filas as [$id, $nombre])\`**: puedes desestructurar sub-arrays directamente en la cabecera del bucle.
+
+> **Bug clásico en entrevistas:** Si usas referencia (**\`foreach ($nums as &$n)\`**) para modificar el array original, **siempre** escribe **\`unset($n);\`** justo después del bucle. Si no lo haces, la variable \`$n\` queda apuntando al último elemento y puede sobrescribirlo por accidente en el siguiente \`foreach\`.
 
 </div>
     `,
@@ -2225,6 +2316,7 @@ echo $suma;
       { id: "busqueda-segura", label: "Comparación estricta" },
       { id: "simulador-busqueda", label: "Simulador estricto vs laxo" },
       { id: "ejemplo-busqueda", label: "Patrón !== false" },
+      { id: "elegir-buscador", label: "¿Qué buscador usar y rendimiento?" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
@@ -2249,7 +2341,27 @@ if ($pos !== false) {
 
 - **\`in_array($aguja, $pajar, true)\`**: devuelve \`true\` o \`false\`.
 - **\`array_search($aguja, $pajar, true)\`**: devuelve la **clave exacta** si existe o \`false\` si no.
-- **Compara siempre con \`!== false\`**, porque el índice \`0\` es un resultado válido que en comparación laxa parece falso.
+- **Compara siempre con \`!== false\`**, porque la clave \`0\` es un resultado válido que en comparación laxa parece falso.
+
+</div>
+
+<div id="elegir-buscador" class="space-y-4">
+
+### Cómo elegir la herramienta correcta (y evitar búsquedas lentas)
+
+- **Buscar por VALOR (\`in_array\`, \`array_search\`)**: recorre el array elemento a elemento — complejidad **O(n)**. Perfecto para listas pequeñas (roles, estados, extensiones permitidas).
+- **Buscar por CLAVE (\`array_key_exists\`, \`isset\`)**: usa la función hash interna — complejidad **O(1)** instantánea, incluso con 100.000 elementos.
+- **Diferencia clave con \`null\`:**
+
+\`\`\`php
+<?php
+$config = ["debug" => null, "env" => "prod"];
+
+// isset($config["debug"])           -> false (porque vale null)
+// array_key_exists("debug", $config) -> true (la clave SÍ existe)
+\`\`\`
+
+> **Tip de rendimiento:** Si vas a comprobar miles de IDs con \`in_array()\`, conviértelos una sola vez en claves de un mapa (\`["id_1" => true, ...]\`) y consulta con \`isset()\` para pasar de **O(n)** a **O(1)**.
 
 </div>
     `,
@@ -2325,6 +2437,7 @@ if ($pos !== false) {
       { id: "ordenamiento-php", label: "Ordenación in-place" },
       { id: "simulador-ordenar", label: "sort vs asort vs ksort" },
       { id: "familia-sort", label: "Referencia rápida" },
+      { id: "ordenamiento-custom", label: "usort y el operador <=>" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
@@ -2336,7 +2449,7 @@ if ($pos !== false) {
 \`\`\`php
 <?php
 $numeros = [42, 7, 19, 3];
-sort($numeros); // Modifica $numeros y devuelve true
+sort($numeros); // Modifica $numeros in-place y devuelve true
 
 echo implode(", ", $numeros); // 3, 7, 19, 42
 \`\`\`
@@ -2344,8 +2457,33 @@ echo implode(", ", $numeros); // 3, 7, 19, 42
 - **\`sort($arr)\` / \`rsort($arr)\`**: ordena por valor y **reindexa** a \`0, 1, 2...\`.
 - **\`asort($arr)\` / \`arsort($arr)\`**: ordena por valor **conservando** las claves.
 - **\`ksort($arr)\` / \`krsort($arr)\`**: ordena por **clave** conservando sus valores.
+- **Regla mnemotécnica:** \`a\` = *associative* (mantiene claves), \`k\` = *key* (ordena por clave), \`r\` = *reverse* (descendente), \`u\` = *user* (tu propia regla).
 
-> **Error muy común:** NO hagas \`$ordenado = sort($arr);\`, porque \`sort()\` devuelve \`true\` en lugar del array ordenado.
+> **Error muy común:** NO escribas \`$ordenado = sort($arr);\`, porque \`sort()\` devuelve \`true\` en lugar del array ordenado.
+
+</div>
+
+<div id="ordenamiento-custom" class="space-y-4">
+
+### Ordenación personalizada con \`usort\` y spaceship (\`<=>\`)
+
+Cuando tienes una lista de usuarios o productos y quieres ordenar por un campo concreto (precio, fecha, nombre), combina **\`usort()\`** con el operador **spaceship (\`<=>\`)**:
+
+\`\`\`php
+<?php
+$cursos = [
+    ["titulo" => "Laravel", "horas" => 24],
+    ["titulo" => "PHP 8.3", "horas" => 12],
+    ["titulo" => "SQL", "horas" => 18],
+];
+
+// Orden ascendente por horas
+usort($cursos, fn($a, $b) => $a["horas"] <=> $b["horas"]);
+// Orden descendente: invierte $a y $b -> $b["horas"] <=> $a["horas"]
+\`\`\`
+
+- El operador \`<=>\` devuelve \`-1\` si el izquierdo es menor, \`0\` si son iguales y \`1\` si es mayor.
+- Desde **PHP 8.0**, toda la ordenación de PHP es **estable**: si dos elementos empatan, mantienen su orden relativo original.
 
 </div>
     `,
@@ -2408,6 +2546,7 @@ echo implode(", ", $puntajes);
       { id: "desempaquetado-arrays", label: "Sintaxis simétrica moderna" },
       { id: "simulador-desestructurar", label: "Los 3 patrones de extracción" },
       { id: "ejemplo-desestructurar", label: "Código limpio en producción" },
+      { id: "patrones-destructuring", label: "Intercambio y foreach" },
       { id: "examen-interactivo", label: "Examen Interactivo" },
       { id: "reto-practico", label: "Reto Práctico (Playground)" },
     ],
@@ -2428,8 +2567,34 @@ $usuario = ["nombre" => "Lucía", "rol" => "Arquitecta"];
 echo "$nombre ($rol) - $curso $version";
 \`\`\`
 
-- Funciona tanto en **asignaciones** como en bucles **\`foreach ($filas as [$id, $nombre])\`**.
-- Reemplaza la antigua sintaxis \`list($a, $b)\` por corchetes simétricos \`[$a, $b]\`.
+- Reemplaza la antigua sintaxis \`list($a, $b)\` por corchetes simétricos **\`[$a, $b]\`** (PHP 7.1+).
+- **Ventaja clave:** hace evidente qué forma esperas recibir de una API, un archivo CSV o una consulta SQL.
+
+</div>
+
+<div id="patrones-destructuring" class="space-y-4">
+
+### Dos patrones elegantes que usarás cada semana
+
+\`\`\`php
+<?php
+// 1. Intercambiar dos variables SIN variable temporal
+$a = 1;
+$b = 2;
+[$a, $b] = [$b, $a]; // Ahora $a = 2 y $b = 1
+
+// 2. Desestructurar filas dentro de un foreach
+$equipos = [
+    ["Backend", "PHP 8.3"],
+    ["Datos", "PostgreSQL"],
+];
+
+foreach ($equipos as [$area, $tecnologia]) {
+    echo "$area: $tecnologia ";
+}
+\`\`\`
+
+- **Cuidado con claves inexistentes:** si extraes \`["email" => $email] = $data\` y falta la clave \`"email"\`, PHP lanza un *Warning: Undefined array key*. Valida primero o usa \`$email = $data["email"] ?? null;\` cuando el campo sea opcional.
 
 > **Felicidades:** Al completar este reto dominarás el **100% del Módulo 04: Arrays**.
 
@@ -2529,7 +2694,7 @@ function highlightPhpCode(code: string) {
 
   text = text.replace(/(\$[a-zA-Z_\x7f-\xff][a-zA-Z0-9_\x7f-\xff]*)/g, '<span class="text-sky-300 font-bold font-mono">$1</span>');
 
-  text = text.replace(/\b(echo|print|if|else|elseif|while|do|for|foreach|as|continue|return|function|fn|declare|strict_types|global|class|public|private|protected|static|use|namespace|switch|case|break|default|match|const|true|false|null|new|extends|implements|int|float|string|bool|void|array|list|count|implode|explode|in_array|array_search|array_map|array_filter|array_reduce|sort|rsort|asort|arsort|ksort|krsort)\b/g, '<span class="text-pink-400 font-black font-mono">$1</span>');
+  text = text.replace(/\b(echo|print|if|else|elseif|while|do|for|foreach|as|continue|return|function|fn|declare|strict_types|global|class|public|private|protected|static|use|namespace|switch|case|break|default|match|const|true|false|null|new|extends|implements|int|float|string|bool|void|array|list|unset|isset|count|implode|explode|in_array|array_search|array_map|array_filter|array_reduce|array_values|array_keys|array_key_exists|array_is_list|array_push|array_merge|json_encode|sort|rsort|asort|arsort|ksort|krsort|usort)\b/g, '<span class="text-pink-400 font-black font-mono">$1</span>');
 
   text = text.replace(/\b(\d+)\b/g, '<span class="text-amber-400 font-bold font-mono">$1</span>');
 

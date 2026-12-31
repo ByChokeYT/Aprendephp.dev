@@ -111,3 +111,159 @@
   transition: opacity 0.35s ease;
   background: radial-gradient(320px circle at var(--mx) var(--my), rgba(119, 123, 180, 0.11), transparent 70%);
 }
+
+/* PHP Hero Title Effect */
+@keyframes phpShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes phpCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes phpBeam {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.php-hero-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #8892bf 0%,
+    #a5b4fc 22%,
+    #38bdf8 40%,
+    #e0e7ff 52%,
+    #a78bfa 68%,
+    #777bb4 85%,
+    #8892bf 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: phpShimmer 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 22px rgba(119, 123, 180, 0.32));
+}
+
+.php-hero-word:hover .php-hero-shimmer {
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.42));
+}
+
+.php-hero-cursor {
+  animation: phpCursorBlink 1.1s steps(1, end) infinite;
+}
+
+.php-hero-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), rgba(165, 180, 252, 0.9), transparent);
+  animation: phpBeam 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .php-hero-shimmer,
+  .php-hero-cursor,
+  .php-hero-beam::after,
+  .php-boot-logo,
+  .php-boot-type,
+  .php-boot-bar,
+  .php-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* PHP Boot Intro Overlay */
+@keyframes phpBootLogo {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes phpBootType {
+  0% {
+    max-width: 0;
+  }
+  100% {
+    max-width: 22ch;
+  }
+}
+
+@keyframes phpBootBar {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.php-boot-logo {
+  animation: phpBootLogo 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.php-boot-type {
+  display: inline-block;
+  animation:
+    phpBootType 0.52s steps(19, end) 0.08s both,
+    phpCursorBlink 0.65s steps(1, end) infinite;
+}
+
+.php-boot-bar {
+  animation: phpBootBar 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Staggered Page-Load Entrance */
+@keyframes phpEnterUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.php-enter {
+  animation: phpEnterUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.php-delay-1 { animation-delay: 0.06s; }
+.php-delay-2 { animation-delay: 0.14s; }
+.php-delay-3 { animation-delay: 0.22s; }
+.php-delay-4 { animation-delay: 0.30s; }
+.php-delay-5 { animation-delay: 0.36s; }
+.php-delay-6 { animation-delay: 0.42s; }
+.php-delay-7 { animation-delay: 0.48s; }
+.php-delay-8 { animation-delay: 0.54s; }
+.php-delay-9 { animation-delay: 0.60s; }
+.php-delay-10 { animation-delay: 0.66s; }
+.php-delay-11 { animation-delay: 0.72s; }
+
+

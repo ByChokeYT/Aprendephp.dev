@@ -7,6 +7,7 @@ import { Share2, Heart, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/navigation/navbar";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { InteractiveGridBackground } from "@/components/ui/interactive-grid-background";
+import { PhpBootIntro } from "@/components/ui/php-boot-intro";
 
 export default function RootLayout({
   children,
@@ -55,6 +56,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
       </head>
       <body className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200 relative">
+        {/* One-time PHP Entrance Reveal on Initial Load / Refresh */}
+        <PhpBootIntro />
+
         {/* Global Interactive Blueprint Grid Background */}
         <InteractiveGridBackground />
 
