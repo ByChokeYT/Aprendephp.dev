@@ -2915,13 +2915,13 @@ export default function LessonPage({ params }: LessonPageProps) {
                   A diferencia de JavaScript (que se envía íntegro al navegador), PHP procesa todo tras el cortafuegos del servidor. Las variables con credenciales, tokens de API y consultas a bases de datos son <strong className="text-emerald-300 font-bold">100% invisibles e inaccesibles</strong> para los usuarios finales.
                 </p>
               </div>
-              <div className="md:col-span-5 relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-slate-900 shadow-xl">
+              <div className="md:col-span-5 relative rounded-2xl overflow-hidden border border-emerald-500/30 bg-[#0b0f19] shadow-xl">
                 <Image
-                  src="/images/php_security_shield.png"
-                  alt="Seguridad Backend PHP"
-                  width={600}
-                  height={400}
-                  className="w-full h-44 object-cover object-center"
+                  src="/images/php-backend-firewall.jpg"
+                  alt="Bóveda del servidor con bases de datos y credenciales protegidas tras un cortafuegos verde, enviando solo salida HTML limpia al navegador"
+                  width={1280}
+                  height={720}
+                  className="w-full h-auto aspect-video object-cover object-center"
                 />
               </div>
             </div>
